@@ -130,7 +130,7 @@ function del_ejected()	{
 
 	pg_query($db, "begin");
 	pg_query($db, "insert into log(siteid,date,devid,accid,flg,cap) 
-		select siteid,CURRENT_DATE,devid,accid,3,0 from log where siteid=$siteid and devid=$devid");
+		select siteid,now(),devid,accid,3,0 from log where siteid=$siteid and devid=$devid");
 	pg_query($db, "delete from usage where siteid=$siteid and devid=$devid");
 	pg_query($db, "commit");
 
@@ -173,7 +173,7 @@ function use_acc()	{
 		
 		pg_query_params($db, 'insert into usage(siteid,date,devid,accid) values($1,CURRENT_DATE,$2,$3)',
 			array($siteid, $devid, $acc));
-		pg_query_params($db, 'insert into log(siteid,date,devid,accid,flg,cap) values($1,CURRENT_DATE,$2,$3::smallint,2,
+		pg_query_params($db, 'insert into log(siteid,date,devid,accid,flg,cap) values($1,now(),$2,$3::smallint,2,
 			(select cap from storage where siteid=$1 and accid=$3)
 			)',
 			array($siteid, $devid, $acc));
