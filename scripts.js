@@ -7,6 +7,7 @@ var devlist = {};
 var accbox  = {};	// storage placement
 var usage   = {};
 var ejected = [];	// list of ejected accid
+var accs = [];
 
 function main() {
 
@@ -57,6 +58,7 @@ function load_data()	{
 	usage   = {};
 	storage.length = 0;
 	ejected.length = 0;
+	accs.length = 0;
 
 	var proms = [];
 	proms.push(fetch("api/getcsv.php?f=get_storage&siteid=" + siteid)
@@ -158,6 +160,22 @@ function load_data()	{
 					return;
 
 				ejected.push(s);
+
+			});
+
+		})
+	);
+
+	proms.push(fetch("api/getcsv.php?f=get_accs&siteid=" + siteid)
+		.then(res => res.text())
+		.then(res => {
+
+			res.split('\n').forEach(s => {
+
+				if(s.length === 0)
+					return;
+
+				accs.push(+s);
 
 			});
 

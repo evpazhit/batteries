@@ -97,10 +97,26 @@ function charge()	{
 
 	});
 
+	function set_accid(id)	{
+		inputs.select('input[name="acc"]').property('value', id);
+	}
+
 	var ej=d3.select("#ejected");
 	ej.selectAll('*').remove();
 	ejected.forEach(a => ej.append("span").classed('freeid', true).text(a));
-	ej.on('click', e => inputs.select('input[name="acc"]').property('value', e.target.textContent));
+	ej.on('click', e => set_accid(e.target.textContent));
+
+	var free = d3.select("#freeids");
+	if(accs.length)	{
+
+		console.log(accs);
+		var frids = [...Array(accs[accs.length-1]).keys()].map(x => x + accs[0]).filter(x => ! accs.includes(x));
+		frids.push(accs[accs.length-1]+1);
+		console.log(frids);
+		frids.forEach(a => free.append("span").classed('freeid', true).text(a));
+		free.on('click', e => set_accid(e.target.textContent));
+
+	}
 
 }
 
