@@ -13,12 +13,12 @@ foreach ($_GET as $k => $v)     {
 }
 
 
-$db = pg_pconnect("port=5432 host=localhost dbname=accs user=eugene password=Krevetka74")
+$db = pg_pconnect("dbname=accs user=www-data")
 	or die("could not connect to DB\n");
 
 $rows = array();
 
-if( preg_match('/^(get|add|del|use)/', $_GET['f']) )
+if( preg_match('/^(get|add|del|use)_/', $_GET['f']) )
 	$_GET['f']();
 
 echo implode($rows);
@@ -98,6 +98,15 @@ function get_ejected()	{
 	$siteid = $_GET['siteid'];
 
 	$rows = pg_copy_to($db, "(" . "select accid from log where siteid=$siteid and flg=3" . ")", chr(9));
+
+}
+
+function get_accs()	{
+
+	global $db, $rows;
+	$siteid = $_GET['siteid'];
+
+	$rows = pg_copy_to($db, "(" . "select distinct accid from log where siteid=$siteid order by 1" . ")", chr(9));
 
 }
 
