@@ -8,6 +8,7 @@ var accbox  = {};	// storage placement
 var usage   = {};
 var ejected = [];	// list of ejected accid
 var accs = [];
+var logs = [];
 
 function main() {
 
@@ -28,6 +29,7 @@ function main() {
 			sitelist.append('option').property('value', arr[0]).text(arr[1]);
 
 		});
+		d3.select('#charge input[type="date"]').property('value', (new Date()).toISOString().slice(0,10));
 		load_data();
 
 	});
@@ -59,6 +61,7 @@ function load_data()	{
 	storage.length = 0;
 	ejected.length = 0;
 	accs.length = 0;
+	logs.length = 0;
 
 	var proms = [];
 	proms.push(fetch("api/getcsv.php?f=get_storage&siteid=" + siteid)
@@ -77,9 +80,8 @@ function load_data()	{
 					acc: arr[0],
 					boxid: arr[1],
 					slot: arr[2],
-					flg: arr[3],
-					cap: arr[4],
-					date: new Date(arr[5])
+					cap: arr[3],
+					date: new Date(arr[4])
 				});
 
 			});
@@ -182,6 +184,30 @@ function load_data()	{
 		})
 	);
 
+	proms.push(fetch("api/getcsv.php?f=get_log&siteid=" + siteid)
+		.then(res => res.text())
+		.then(res => {
+
+			res.split('\n').forEach(s => {
+
+				if(s.length === 0)
+					return;
+
+				var arr = s.split('\t');
+				logs.push({
+					date: new Date(arr[0]),
+					flg: arr[1],
+					acc: arr[2],
+					dev: (arr[3] === '\\N') ? null : arr[3],
+					cap: +arr[4]
+				});
+
+			});
+
+		})
+	);
+
+
 	Promise.all( proms )
 	.then( () => {
 
@@ -189,6 +215,7 @@ function load_data()	{
 		boxes();
 		devices();
 		use();
+		log();
 
 	});
 

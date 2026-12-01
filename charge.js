@@ -5,6 +5,15 @@ function charge()	{
 	var inputs = d3.select("#charge fieldset");
 	var bs = d3.select("#boxsel");
 
+
+	d3.select('#charge input[type="checkbox"]').on('change', () => 
+		d3.select('#charge input[type="date"]')
+			.property('disabled', ! d3.select('#charge input[type="checkbox"]').property('checked'))
+	);
+
+	d3.select('#charge input[type="date"]')
+		.property('disabled', ! d3.select('#charge input[type="checkbox"]').property('checked'));
+
 	th.selectAll('*').remove();
 
 	var maxslots = Math.max(...Object.keys(boxlist).map(s => boxlist[s].slots), 0);
@@ -85,7 +94,11 @@ function charge()	{
 
 		var url = "api/getcsv.php?f=add_tostorage&siteid=" + siteid;
 		url += '&boxid=' + boxid;
+		if( ! d3.select('#charge input[type="checkbox"]').property('checked'))
+			args['date'] = (new Date()).toISOString();
+
 		Object.keys(args).forEach(k => url += `&${k}=${args[k]}`);
+		console.log(url);
 
 		fetch(url)
 		.then(res => res.text())
@@ -107,12 +120,11 @@ function charge()	{
 	ej.on('click', e => set_accid(e.target.textContent));
 
 	var free = d3.select("#freeids");
+	free.selectAll('*').remove();
 	if(accs.length)	{
 
-		console.log(accs);
 		var frids = [...Array(accs[accs.length-1]).keys()].map(x => x + accs[0]).filter(x => ! accs.includes(x));
 		frids.push(accs[accs.length-1]+1);
-		console.log(frids);
 		frids.forEach(a => free.append("span").classed('freeid', true).text(a));
 		free.on('click', e => set_accid(e.target.textContent));
 

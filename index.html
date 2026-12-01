@@ -10,13 +10,14 @@
 	<script src="boxes.js"></script>
 	<script src="charge.js"></script>
 	<script src="devices.js"></script>
+	<script src="log.js"></script>
 	<script src="scripts.js"></script>
 	<script src="use.js"></script>
 </head>
 <body onload="main()">
 
 	<label>Site: <select name="site" id="sitelist">
-		</select> + </label>
+		</select></label>
 	<fieldset id="tabs">
 		<label><input type="radio" name="tabs" value="charge" checked />Charge</label>
 		<label><input type="radio" name="tabs" value="use" />Use</label>
@@ -34,7 +35,7 @@
 			</label>
 			<label>Slot: <input type="number" size="4" min="1" name="slot" /></label>
 			<label>Capacity: <input type="number" size="6" min="1" name="cap" /></label>
-			<label>Date: <input type="date" value="2025-07-28" required name="date" /></label>
+			<label>Date: <input type="checkbox" /><input type="date" required name="date" /></label>
 			<button type="button">Put</button>
 			<span id="chargeerror"></span>
 		</fieldset>
@@ -98,6 +99,17 @@
 
 	<div id="log" class="hidden">
 		<h2>Log</h2>
+		<table>
+			<thead>
+				<th>Date</th>
+				<th>AccId</th>
+				<th>Event</th>
+				<th>Capacity</th>
+				<th>Device</th>
+			</thead>
+			<tbody id="logstab">
+			</tbody>
+		</table>
 	</div>
 
 	<div id="admin" class="hidden">

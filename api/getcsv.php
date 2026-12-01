@@ -61,7 +61,7 @@ function get_storage()	{
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
 
-	$rows = pg_copy_to($db, "(" . "select accid,boxid,slot,flg,cap,date from storage where siteid=$siteid" . ")", chr(9));
+	$rows = pg_copy_to($db, "(" . "select accid,boxid,slot,cap,date from storage where siteid=$siteid" . ")", chr(9));
 
 }
 
@@ -97,7 +97,7 @@ function get_ejected()	{
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
 
-	$rows = pg_copy_to($db, "(" . "select accid from log where siteid=$siteid and flg=3" . ")", chr(9));
+	$rows = pg_copy_to($db, "(" . "select distinct accid from log where siteid=$siteid and flg=3 order by 1" . ")", chr(9));
 
 }
 
@@ -107,6 +107,15 @@ function get_accs()	{
 	$siteid = $_GET['siteid'];
 
 	$rows = pg_copy_to($db, "(" . "select distinct accid from log where siteid=$siteid order by 1" . ")", chr(9));
+
+}
+
+function get_log()	{
+
+	global $db, $rows;
+	$siteid = $_GET['siteid'];
+
+	$rows = pg_copy_to($db, "(" . "select date,flg,accid,devid,cap from log where siteid=$siteid order by 1 desc" . ")", chr(9));
 
 }
 
@@ -121,10 +130,10 @@ function add_tostorage()	{
 	$date = $_GET['date'];
 
 	pg_query($db, "begin");
-	pg_query_params($db, 'insert into storage(siteid,date,accid,slot,flg,cap,boxid)
-		values($1,$2,$3,$4,1,$5,$6)', array($siteid,$date,$acc,$slot,$cap,$boxid));
+	pg_query_params($db, 'insert into storage(siteid,date,accid,slot,cap,boxid)
+		values($1,$2,$3,$4,$5,$6)', array($siteid,$date,$acc,$slot,$cap,$boxid));
 	pg_query($db, "delete from usage where siteid=$siteid and accid=$acc");
-	pg_query($db, "delete from log where siteid=$siteid and accid=$acc and flg=3");
+	# pg_query($db, "delete from log where siteid=$siteid and accid=$acc and flg=3");
 	pg_query_params($db, 'insert into log(siteid,date,devid,accid,flg,cap) 
 		values($1,$2,NULL,$3,1,$4)', array($siteid,$date,$acc,$cap));
 	pg_query($db, "commit");
