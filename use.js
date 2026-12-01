@@ -48,9 +48,11 @@ function use()	{
 	function drawtable()	{
 
 		var tab = d3.select("#usetab");
-		var accs = devlist[+sel.select("option:checked").property("value")].slots;		// number of slots in selected device
 		var th = tab.select('thead');
 		th.selectAll('*').remove();
+
+		if( ! sel.select("option:checked").empty())
+			var accs = devlist[+sel.select("option:checked").property("value")].slots;		// number of slots in selected device
 
 		var tr = th.append('tr');
 		for(i = 1; i <= accs; i++)

@@ -58,12 +58,14 @@ function charge()	{
 
 	function error(text, s)	{
 
+		if(s)
+			d3.select(`#box-${s.boxid}-slot-${s.slot}`).classed('flash', true);
 		d3.select("#chargeerror").text(text);
-		d3.select(`#box-${s.boxid}-slot-${s.slot}`).classed('flash', true);
 		
 		d3.timeout( e => { 
 			d3.select("#chargeerror").text("");
-			d3.select(`#box-${s.boxid}-slot-${s.slot}`).classed('flash', false);
+			if(s)
+				d3.select(`#box-${s.boxid}-slot-${s.slot}`).classed('flash', false);
 		}, 2000);
 
 	}
@@ -92,13 +94,20 @@ function charge()	{
 
 		}
 
+		var usedflg = false;
+		Object.keys(usage).forEach(d => usage[d].accs.forEach(a => usedflg ||= (a === args['acc'])));
+		if(usedflg)	{
+			var s = { boxid: boxid, slot: args['slot'] };
+			error("Eject this acc first", s);
+			return;
+		}
+
 		var url = "api/getcsv.php?f=add_tostorage&siteid=" + siteid;
 		url += '&boxid=' + boxid;
 		if( ! d3.select('#charge input[type="checkbox"]').property('checked'))
-			args['date'] = (new Date()).toISOString();
+			args['date'] = 'now';
 
 		Object.keys(args).forEach(k => url += `&${k}=${args[k]}`);
-		console.log(url);
 
 		fetch(url)
 		.then(res => res.text())

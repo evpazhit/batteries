@@ -145,7 +145,7 @@ function load_data()	{
 					date: arr[0],
 					accs: []
 				};
-				usage[arr[1]].accs.push(arr[2]);
+					usage[arr[1]].accs.push(arr[2]);
 
 			});
 

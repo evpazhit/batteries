@@ -97,7 +97,17 @@ function get_ejected()	{
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
 
-	$rows = pg_copy_to($db, "(" . "select distinct accid from log where siteid=$siteid and flg=3 order by 1" . ")", chr(9));
+	$rows = pg_copy_to($db, "(" . "
+		with tab as (
+			select distinct on (accid) date,accid,devid,flg,cap 
+			from log 
+			where siteid=$siteid 
+			order by accid,date desc
+		) select 
+			accid 
+		from tab 
+		where flg=3
+	" . ")", chr(9));
 
 }
 
@@ -128,12 +138,15 @@ function add_tostorage()	{
 	$slot = $_GET['slot'];
 	$cap  = $_GET['cap'];
 	$date = $_GET['date'];
+	if($date == 'now')
+		$date = 'now()';
+	else
+		$date = "'$date'";
 
 	pg_query($db, "begin");
 	pg_query_params($db, 'insert into storage(siteid,date,accid,slot,cap,boxid)
-		values($1,$2,$3,$4,$5,$6)', array($siteid,$date,$acc,$slot,$cap,$boxid));
+		values($1,'.$date.',$2,$3,$4,$5)', array($siteid,$acc,$slot,$cap,$boxid));
 	pg_query($db, "delete from usage where siteid=$siteid and accid=$acc");
-	# pg_query($db, "delete from log where siteid=$siteid and accid=$acc and flg=3");
 	pg_query_params($db, 'insert into log(siteid,date,devid,accid,flg,cap) 
 		values($1,$2,NULL,$3,1,$4)', array($siteid,$date,$acc,$cap));
 	pg_query($db, "commit");
@@ -148,7 +161,7 @@ function del_ejected()	{
 
 	pg_query($db, "begin");
 	pg_query($db, "insert into log(siteid,date,devid,accid,flg,cap) 
-		select siteid,now(),devid,accid,3,0 from log where siteid=$siteid and devid=$devid");
+		select siteid,now(),devid,accid,3,0 from usage where siteid=$siteid and devid=$devid");
 	pg_query($db, "delete from usage where siteid=$siteid and devid=$devid");
 	pg_query($db, "commit");
 
