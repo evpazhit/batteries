@@ -225,11 +225,11 @@ function load_data()	{
 ////// Utils
 
 function to64(str)  {
-	return btoa( String.fromCodePoint(...new TextEncoder().encode(str)));
+	return btoa( String.fromCodePoint(...new TextEncoder().encode(str))).replaceAll('+','_');
 }
 
 function from64(str) {
-	return new TextDecoder().decode(Uint8Array.from(atob(str), (m) => m.codePointAt(0)));
+	return new TextDecoder().decode(Uint8Array.from(atob(str.replaceAll('_', '+')), (m) => m.codePointAt(0)));
 }
 
 

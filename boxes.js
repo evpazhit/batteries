@@ -32,7 +32,7 @@ function boxes()	{
 		var name = to64(d3.select("#boxname").property("value"));
 		var slots = d3.select("#slots").property("value");
 
-		fetch(`api/getcsv.php?f=add_toboxes&siteid=${siteid}&name=${name}&slots=${slots}`)
+		fetch(`api/getcsv.php?f=add_toboxes&siteid=${siteid}&slots=${slots}&name=${name}`)
 		.then(res => res.text())
 		.then(res => {
 
