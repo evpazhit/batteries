@@ -50,8 +50,17 @@ body {
 .freeid	{
 	padding-left: 10px;
 	padding-right: 10px;
-	font-weight: bold;
 	background-color: #12c91254;
+	font-weight: bold;
+	margin-left: 7px;
+	cursor: pointer;
+}
+
+.retireid	{
+	padding-left: 10px;
+	padding-right: 10px;
+	font-weight: bold;
+	background-color: #ff00006b;
 	margin-left: 7px;
 	cursor: pointer;
 }

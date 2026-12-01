@@ -207,7 +207,6 @@ function load_data()	{
 		})
 	);
 
-
 	Promise.all( proms )
 	.then( () => {
 
@@ -216,6 +215,7 @@ function load_data()	{
 		devices();
 		use();
 		log();
+		admin();
 
 	});
 

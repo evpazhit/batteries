@@ -167,6 +167,16 @@ function del_ejected()	{
 
 }
 
+function del_acc()	{
+
+	global $db;
+	$siteid = $_GET['siteid'];
+	$accid = $_GET['acc'];
+
+	pg_query($db, "delete from log where siteid=$siteid and accid=$accid");
+
+}
+
 function add_toboxes()	{
 
 	global $db, $rows;
