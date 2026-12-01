@@ -134,6 +134,7 @@ function charge()	{
 
 		var frids = [...Array(accs[accs.length-1]).keys()].map(x => x + accs[0]).filter(x => ! accs.includes(x));
 		frids.push(accs[accs.length-1]+1);
+		frids.splice(20);
 		frids.forEach(a => free.append("span").classed('freeid', true).text(a));
 		free.on('click', e => set_accid(e.target.textContent));
 
