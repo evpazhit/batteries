@@ -13,7 +13,7 @@ function admin()	{
 	acclist.selectAll('span').on('click', e => {
 
 		var acc = e.target.textContent;
-		fetch(`api/getcsv.php?f=del_acc&siteid=${siteid}&acc=${acc}`)
+		fetch(`api/getcsv.php?f=del__acc&siteid=${siteid}&acc=${acc}`)
 		.then(res => res.text())
 		.then( () => load_data() );
 

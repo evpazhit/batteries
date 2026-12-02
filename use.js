@@ -103,7 +103,7 @@ function use()	{
 		tb.selectAll('button').on('click', e => {
 			var pack = actab[+e.target.dataset.id];
 			var devid = sel.select("option:checked").property("value");
-			var url = `api/getcsv.php?f=use_acc&siteid=${siteid}&devid=${devid}&accs=${pack.acc}`;
+			var url = `api/getcsv.php?f=use__acc&siteid=${siteid}&devid=${devid}&accs=${pack.acc}`;
 			pack.pack.forEach(p => url += `,${p.acc}`);
 			fetch(url).then( () => {
 				load_data();

@@ -15,7 +15,7 @@ function main() {
 	var sitelist = d3.select("#sitelist");
 	var tabs = d3.select('#tabs').selectAll('input');
 
-	fetch("api/getcsv.php?f=get_sites")
+	fetch("api/getcsv.php?f=get__sites")
 	.then(res => res.text())
 	.then(res => {
 
@@ -49,9 +49,19 @@ function main() {
 	tabs.on('click', () => hidetabs());
 	hidetabs();
 
+	d3.select("#addsitebutton").on('click', () => {
+
+		var name = d3.select("#addsite").property('value');
+		console.log(name);
+
+	});
+
 }
 
 function load_data()	{
+
+	if(d3.select("#sitelist").select("option:checked").empty)
+		return;
 
 	siteid = + d3.select("#sitelist").select("option:checked").property("value");
 
@@ -64,7 +74,7 @@ function load_data()	{
 	logs.length = 0;
 
 	var proms = [];
-	proms.push(fetch("api/getcsv.php?f=get_storage&siteid=" + siteid)
+	proms.push(fetch("api/getcsv.php?f=get__storage&siteid=" + siteid)
 		.then( res => res.text() )
 		.then( res => {
 
@@ -91,7 +101,7 @@ function load_data()	{
 		})
 	);
 
-	proms.push(fetch("api/getcsv.php?f=get_boxes&siteid=" + siteid)
+	proms.push(fetch("api/getcsv.php?f=get__boxes&siteid=" + siteid)
 		.then( res => res.text() )
 		.then( res => {
 
@@ -111,7 +121,7 @@ function load_data()	{
 		})
 	);
 
-	proms.push(fetch("api/getcsv.php?f=get_devices&siteid=" + siteid)
+	proms.push(fetch("api/getcsv.php?f=get__devices&siteid=" + siteid)
 		.then(res => res.text())
 		.then(res => {
 
@@ -131,7 +141,7 @@ function load_data()	{
 		})
 	);
 
-	proms.push(fetch("api/getcsv.php?f=get_usage&siteid=" + siteid)
+	proms.push(fetch("api/getcsv.php?f=get__usage&siteid=" + siteid)
 		.then(res => res.text())
 		.then(res => {
 
@@ -152,7 +162,7 @@ function load_data()	{
 		})
 	);
 
-	proms.push(fetch("api/getcsv.php?f=get_ejected&siteid=" + siteid)
+	proms.push(fetch("api/getcsv.php?f=get__ejected&siteid=" + siteid)
 		.then(res => res.text())
 		.then(res => {
 
@@ -168,7 +178,7 @@ function load_data()	{
 		})
 	);
 
-	proms.push(fetch("api/getcsv.php?f=get_accs&siteid=" + siteid)
+	proms.push(fetch("api/getcsv.php?f=get__accs&siteid=" + siteid)
 		.then(res => res.text())
 		.then(res => {
 
@@ -184,7 +194,7 @@ function load_data()	{
 		})
 	);
 
-	proms.push(fetch("api/getcsv.php?f=get_log&siteid=" + siteid)
+	proms.push(fetch("api/getcsv.php?f=get__log&siteid=" + siteid)
 		.then(res => res.text())
 		.then(res => {
 

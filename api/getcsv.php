@@ -18,14 +18,14 @@ $db = pg_pconnect("dbname=accs user=www-data")
 
 $rows = array();
 
-if( preg_match('/^(get|add|del|use)_/', $_GET['f']) )
+if( preg_match('/^(get|add|del|use)__/', $_GET['f']) )
 	$_GET['f']();
 
 echo implode($rows);
 
 
 
-function get_sites()	{
+function get__sites()	{
 
 	global $db, $rows;
 	$rows = pg_copy_to($db, "(" . "select * from sites" . ")", chr(9));
@@ -34,7 +34,7 @@ function get_sites()	{
 
 
 
-function add_site()		{
+function add__site()		{
 
 	global $db, $rows;
 
@@ -46,7 +46,7 @@ function add_site()		{
 
 }
 
-function del_box()	{
+function del__box()	{
 
 	global $db;
 	$siteid = $_GET['siteid'];
@@ -56,7 +56,7 @@ function del_box()	{
 
 }
 
-function get_storage()	{
+function get__storage()	{
 
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
@@ -65,7 +65,7 @@ function get_storage()	{
 
 }
 
-function get_boxes()	{
+function get__boxes()	{
 
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
@@ -74,7 +74,7 @@ function get_boxes()	{
 
 }
 
-function get_devices()	{
+function get__devices()	{
 
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
@@ -83,7 +83,7 @@ function get_devices()	{
 
 }
 
-function get_usage()	{
+function get__usage()	{
 
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
@@ -92,7 +92,7 @@ function get_usage()	{
 
 }
 
-function get_ejected()	{
+function get__ejected()	{
 
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
@@ -111,7 +111,7 @@ function get_ejected()	{
 
 }
 
-function get_accs()	{
+function get__accs()	{
 
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
@@ -120,7 +120,7 @@ function get_accs()	{
 
 }
 
-function get_log()	{
+function get__log()	{
 
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
@@ -129,7 +129,7 @@ function get_log()	{
 
 }
 
-function add_tostorage()	{
+function add__tostorage()	{
 
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
@@ -153,7 +153,7 @@ function add_tostorage()	{
 
 }
 
-function del_ejected()	{
+function del__ejected()	{
 
 	global $db;
 	$siteid = $_GET['siteid'];
@@ -167,7 +167,7 @@ function del_ejected()	{
 
 }
 
-function del_acc()	{
+function del__acc()	{
 
 	global $db;
 	$siteid = $_GET['siteid'];
@@ -177,7 +177,7 @@ function del_acc()	{
 
 }
 
-function add_toboxes()	{
+function add__toboxes()	{
 
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
@@ -189,7 +189,7 @@ function add_toboxes()	{
 
 }
 
-function add_todevices()	{
+function add__todevices()	{
 
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
@@ -201,7 +201,7 @@ function add_todevices()	{
 
 }
 
-function use_acc()	{
+function use__acc()	{
 
 	global $db;
 

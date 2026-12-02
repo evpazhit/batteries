@@ -30,7 +30,7 @@ function devices()	{
 		var name = to64(d3.select("#devname").property("value"));
 		var slots = d3.select("#devslots").property("value");
 
-		fetch(`api/getcsv.php?f=add_todevices&siteid=${siteid}&slots=${slots}&name=${name}`)
+		fetch(`api/getcsv.php?f=add__todevices&siteid=${siteid}&slots=${slots}&name=${name}`)
 		.then(res => res.text())
 		.then(res => {
 
@@ -41,7 +41,7 @@ function devices()	{
 	});
 
 	tab.selectAll('button').on('click', e =>
-		fetch(`api/getcsv.php?f=del_ejected&siteid=${siteid}&devid=${e.target.dataset.id}`)
+		fetch(`api/getcsv.php?f=del__ejected&siteid=${siteid}&devid=${e.target.dataset.id}`)
 		.then( () => load_data()));
 
 }

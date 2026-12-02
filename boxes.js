@@ -22,7 +22,7 @@ function boxes()	{
 		var boxid = e.target.dataset.id;
 		d3.select(e).property('disabled', true);
 	
-		fetch(`api/getcsv.php?f=del_box&siteid=${siteid}&boxid=${boxid}`)
+		fetch(`api/getcsv.php?f=del__box&siteid=${siteid}&boxid=${boxid}`)
 		.then( () => load_data());
 	
 	});
@@ -32,7 +32,7 @@ function boxes()	{
 		var name = to64(d3.select("#boxname").property("value"));
 		var slots = d3.select("#slots").property("value");
 
-		fetch(`api/getcsv.php?f=add_toboxes&siteid=${siteid}&slots=${slots}&name=${name}`)
+		fetch(`api/getcsv.php?f=add__toboxes&siteid=${siteid}&slots=${slots}&name=${name}`)
 		.then(res => res.text())
 		.then(res => {
 
