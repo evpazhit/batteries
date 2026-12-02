@@ -62,7 +62,7 @@ function main() {
 
 function load_data()	{
 
-	if(d3.select("#sitelist").select("option:checked").empty)
+	if(d3.select("#sitelist").select("option:checked").empty())
 		return;
 
 	siteid = + d3.select("#sitelist").select("option:checked").property("value");
