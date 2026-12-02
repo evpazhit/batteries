@@ -38,11 +38,7 @@ function add__site()		{
 
 	global $db, $rows;
 
-	return (
-		pg_fetch_row(
-			pg_query_params($db, 'insert into sites(name) values($1) on conflict do nothing', array($_GET['name']))
-		)[0]
-	);
+	pg_query_params($db, 'insert into sites(name) values($1) on conflict do nothing', array($_GET['name']));
 
 }
 

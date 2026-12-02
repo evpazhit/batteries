@@ -26,7 +26,7 @@ function main() {
 
 			var arr = s.split('\t');
 
-			sitelist.append('option').property('value', arr[0]).text(arr[1]);
+			sitelist.append('option').property('value', arr[0]).text(decodeURI(arr[1]));
 
 		});
 		d3.select('#charge input[type="date"]').property('value', (new Date()).toISOString().slice(0,10));
@@ -51,8 +51,10 @@ function main() {
 
 	d3.select("#addsitebutton").on('click', () => {
 
-		var name = d3.select("#addsite").property('value');
-		console.log(name);
+		var name = encodeURI(d3.select("#addsite").property('value'));
+		fetch(`api/getcsv.php?f=add__site&name=${name}`)
+		.then(res => res.text())
+		.then(res => main());
 
 	});
 
