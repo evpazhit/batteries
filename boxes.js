@@ -27,37 +27,15 @@ function boxes()	{
 	
 	});
 
-	tab.selectAll('button[name="edit"]').on('click', e => {
+	function fetchfunc(boxid, name)	{
+		
+		fetch(`api/getcsv.php?f=set__boxname&siteid=${siteid}&boxid=${boxid}&name=${to64(name)}`)
+		.then(res => res.text())
+		.then(res => load_data());
+	
+	}
 
-		var span = d3.select(e.target.parentNode);
-		var id = e.target.dataset.id;
-
-		span.selectAll('*').remove();
-		span = span.append('span');
-		span.append('button').property('name', 'cancel').html('&#x274C;');
-		span.append('input').attr('type', 'text').property('value', boxlist[id].name);
-		span.append('button').property('name', 'ok').html('&#x2705;');
-
-		span.select('button[name="cancel"]').on('click', () => {
-
-			span.selectAll('*').remove();
-			drawname(span,id);
-			boxes();
-
-		});
-
-		span.select('button[name="ok"]').on('click', () => {
-
-			var name = span.select('input[type="text"]').property('value');
-			fetch(`api/getcsv.php?f=set__boxname&siteid=${siteid}&boxid=${id}&name=${to64(name)}`)
-			.then(res => res.text())
-			.then(res => load_data());
-
-		});
-
-		tab.selectAll('button[name="edit"]').property('disabled', true);
-
-	});
+	editname(tab, boxlist, drawname, boxes, fetchfunc);
 
 	tab.selectAll('button[name="delete"]').on('click', e => {
 		var boxid = e.target.dataset.id;

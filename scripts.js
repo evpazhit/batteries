@@ -244,4 +244,38 @@ function from64(str) {
 	return new TextDecoder().decode(Uint8Array.from(atob(str.replaceAll('_', '+')), (m) => m.codePointAt(0)));
 }
 
+function editname(tab, list, nameFunc, selfFunc, fetchFunc)	{
+
+	tab.selectAll('button[name="edit"]').on('click', e => {
+
+		var span = d3.select(e.target.parentNode);
+		var id = e.target.dataset.id;
+
+		span.selectAll('*').remove();
+		span = span.append('span');
+		span.append('button').property('name', 'cancel').html('&#x274C;');
+		span.append('input').attr('type', 'text').property('value', list[id].name);
+		span.append('button').property('name', 'ok').html('&#x2705;');
+
+		span.select('button[name="cancel"]').on('click', () => {
+
+			span.selectAll('*').remove();
+			nameFunc(span, id);
+			selfFunc();
+
+		});
+
+		span.select('button[name="ok"]').on('click', () => {
+
+			var name = span.select('input[type="text"]').property('value');
+			fetchFunc(id, name);
+
+		});
+
+		tab.selectAll('button[name="edit"]').property('disabled', true);
+
+	});
+
+}
+
 
