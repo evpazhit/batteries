@@ -38,11 +38,11 @@ function get__sites()	{
 			count(distinct storage.accid) as instor,
 			count(distinct log.accid) as total 
 		from sites 
-		join devices using(siteid) 
-		join boxes using(siteid) 
-		join usage using(siteid) 
-		join storage using(siteid) 
-		join log using(siteid) 
+		left join devices using(siteid) 
+		left join boxes using(siteid) 
+		left join usage using(siteid) 
+		left join storage using(siteid) 
+		left join log using(siteid) 
 		group by 1,2
 	" . ")", chr(9));
 

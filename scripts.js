@@ -9,11 +9,13 @@ var usage   = {};
 var ejected = [];	// list of ejected accid
 var accs = [];
 var logs = [];
+var sites = {};
 
 function main() {
 
 	var sitelist = d3.select("#sitelist");
 	var tabs = d3.select('#tabs').selectAll('input');
+	sites = {};
 
 	fetch("api/getcsv.php?f=get__sites")
 	.then(res => res.text())
@@ -27,6 +29,14 @@ function main() {
 			var arr = s.split('\t');
 
 			sitelist.append('option').property('value', arr[0]).text(decodeURI(arr[1]));
+			sites[arr[0]] = {
+				name: arr[1],
+				devices: +arr[2],
+				boxes: +arr[3],
+				inuse: +arr[4],
+				instor: +arr[5],
+				total: +arr[6]
+			};
 
 		});
 		d3.select('#charge input[type="date"]').property('value', (new Date()).toISOString().slice(0,10));
@@ -246,12 +256,10 @@ function from64(str) {
 
 function editname(tab, list, nameFunc, selfFunc, fetchFunc)	{
 
-	console.log(list);
 	tab.selectAll('button[name="edit"]').on('click', e => {
 
 		var span = d3.select(e.target.parentNode);
 		var id = e.target.dataset.id;
-		console.log(span,id);
 
 		span.selectAll('*').remove();
 		span = span.append('span');
