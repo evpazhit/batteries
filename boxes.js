@@ -10,15 +10,30 @@ function boxes()	{
 		var b = boxlist[k];
 		var free = b.slots - storage.filter(s => s.boxid === k).length;
 
-		row.append('th').text(b.name);
+		var span = row.append('td').append('span');
+		span.append('button').property('name','edit').attr('data-id', k).text('Edit');
+		span.append('span').text(b.name);
 		row.append('td').text(b.slots);
 		row.append('td').text(free);
 		row.append('td').text(k);
-		row.append('td').append('button').attr('data-id', k).property('disabled', b.slots !== free).text('Delete');
+		row.append('td').append('button').attr('data-id', k).property('disabled', b.slots !== free).property('name', 'delete').text('Delete');
 	
 	});
 
-	tab.selectAll('button').on('click', e => {
+	tab.selectAll('button[name="edit"]').on('click', e => {
+
+		var span = d3.select(e.target.parentNode);
+		var id = e.target.dataset.id;
+
+		span.selectAll('*').remove();
+		span = span.append('span');
+		span.append('button').html('&#x274C;');
+		span.append('input').attr('type', 'text').property('value', boxlist[id].name);
+		span.append('button').html('&#x2705;');
+
+	});
+
+	tab.selectAll('button[name="delete"]').on('click', e => {
 		var boxid = e.target.dataset.id;
 		d3.select(e).property('disabled', true);
 	
