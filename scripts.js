@@ -246,10 +246,12 @@ function from64(str) {
 
 function editname(tab, list, nameFunc, selfFunc, fetchFunc)	{
 
+	console.log(list);
 	tab.selectAll('button[name="edit"]').on('click', e => {
 
 		var span = d3.select(e.target.parentNode);
 		var id = e.target.dataset.id;
+		console.log(span,id);
 
 		span.selectAll('*').remove();
 		span = span.append('span');

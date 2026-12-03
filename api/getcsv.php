@@ -185,6 +185,18 @@ function add__toboxes()	{
 
 }
 
+function set__devname()	{
+
+	global $db;
+	$siteid = $_GET['siteid'];
+	$devid = $_GET['devid'];
+	$name = $_GET['name'];
+
+	pg_query_params($db, 'update devices set name=$1 where siteid=$2 and devid=$3',
+		array($name, $siteid, $devid));
+
+}
+
 function set__boxname()	{
 
 	global $db;
