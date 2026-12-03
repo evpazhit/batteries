@@ -4,6 +4,13 @@ function boxes()	{
 	var tab = d3.select("#boxlist");
 	tab.selectAll('*').remove();
 
+	function drawname(span, k)	{
+
+		span.append('button').property('name','edit').attr('data-id', k).text('Edit');
+		span.append('span').text(boxlist[k].name);
+
+	}
+
 	Object.keys(boxlist).forEach(k => {
 		
 		var row = tab.append('tr');
@@ -11,8 +18,8 @@ function boxes()	{
 		var free = b.slots - storage.filter(s => s.boxid === k).length;
 
 		var span = row.append('td').append('span');
-		span.append('button').property('name','edit').attr('data-id', k).text('Edit');
-		span.append('span').text(b.name);
+		drawname(span, k);
+
 		row.append('td').text(b.slots);
 		row.append('td').text(free);
 		row.append('td').text(k);
@@ -27,9 +34,19 @@ function boxes()	{
 
 		span.selectAll('*').remove();
 		span = span.append('span');
-		span.append('button').html('&#x274C;');
+		span.append('button').property('name', 'cancel').html('&#x274C;');
 		span.append('input').attr('type', 'text').property('value', boxlist[id].name);
-		span.append('button').html('&#x2705;');
+		span.append('button').property('name', 'ok').html('&#x2705;');
+
+		span.select('button[name="cancel"]').on('click', () => {
+
+			span.selectAll('*').remove();
+			drawname(span,id);
+			boxes();
+
+		});
+
+		tab.selectAll('button[name="edit"]').property('disabled', true);
 
 	});
 
@@ -56,6 +73,8 @@ function boxes()	{
 		});
 
 	});
+			
+	tab.selectAll('button[name="edit"]').property('disabled', false);
 
 }
 
