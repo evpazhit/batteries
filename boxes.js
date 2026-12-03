@@ -46,6 +46,15 @@ function boxes()	{
 
 		});
 
+		span.select('button[name="ok"]').on('click', () => {
+
+			var name = span.select('input[type="text"]').property('value');
+			fetch(`api/getcsv.php?f=set__boxname&siteid=${siteid}&boxid=${id}&name=${to64(name)}`)
+			.then(res => res.text())
+			.then(res => load_data());
+
+		});
+
 		tab.selectAll('button[name="edit"]').property('disabled', true);
 
 	});

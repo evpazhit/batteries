@@ -18,7 +18,7 @@ $db = pg_pconnect("dbname=accs user=www-data")
 
 $rows = array();
 
-if( preg_match('/^(get|add|del|use)__/', $_GET['f']) )
+if( preg_match('/^(get|add|del|use|set)__/', $_GET['f']) )
 	$_GET['f']();
 
 echo implode($rows);
@@ -182,6 +182,18 @@ function add__toboxes()	{
 
 	pg_query_params($db, 'insert into boxes(siteid,name,slots) values($1,$2,$3)', 
 		array($siteid, $name, $slots));
+
+}
+
+function set__boxname()	{
+
+	global $db;
+	$siteid = $_GET['siteid'];
+	$boxid = $_GET['boxid'];
+	$name = $_GET['name'];
+
+	pg_query_params($db, 'update boxes set name=$1 where siteid=$2 and boxid=$3',
+		array($name, $siteid, $boxid));
 
 }
 
