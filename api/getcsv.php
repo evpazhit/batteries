@@ -13,7 +13,7 @@ foreach ($_GET as $k => $v)     {
 }
 
 
-$db = pg_pconnect("dbname=accs user=www-data")
+$db = pg_pconnect("dbname=accs user=www-data port=6432")
 	or die("could not connect to DB\n");
 
 $rows = array();
@@ -28,7 +28,23 @@ echo implode($rows);
 function get__sites()	{
 
 	global $db, $rows;
-	$rows = pg_copy_to($db, "(" . "select * from sites" . ")", chr(9));
+	$rows = pg_copy_to($db, "(" . "
+		select 
+			siteid,
+			sites.name,
+			count(distinct devices.devid) as devices,
+			count(distinct boxes.boxid) as boxes,
+			count(distinct usage.accid) as inuse,
+			count(distinct storage.accid) as instor,
+			count(distinct log.accid) as total 
+		from sites 
+		join devices using(siteid) 
+		join boxes using(siteid) 
+		join usage using(siteid) 
+		join storage using(siteid) 
+		join log using(siteid) 
+		group by 1,2
+	" . ")", chr(9));
 
 }
 
