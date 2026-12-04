@@ -21,11 +21,22 @@ function admin()	{
 
 	var tab = d3.select("#sitetab");
 	tab.selectAll('*').remove();
+
+	function drawname(span, s)	{
+
+		span.append('button').property('name','edit').attr('data-id', s).text('Edit');
+		span.append('span').text(sites[s].name);
+
+	}
+
 	Object.keys(sites).forEach(k => {
 
 		var s = sites[k];
 		var tr = tab.append('tr');
-		tr.append('td').text(s.name);
+		
+		var span = tr.append('td').append('span');
+		drawname(span, k);
+
 		tr.append('td').text(k);
 		tr.append('td').text(s.total);
 		tr.append('td').text(s.inuse);
@@ -41,6 +52,16 @@ function admin()	{
 			.text('Delete');
 
 	});
+
+	function fetchfunc(siteid, name)	{
+
+		fetch(`api/getcsv.php?f=set__sitename&siteid=${siteid}&name=${to64(name)}`)
+		.then(res => res.text())
+		.then(res => main());
+
+	}
+
+	editname(tab, sites, drawname, admin, fetchfunc);
 
 }
 

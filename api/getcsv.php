@@ -202,6 +202,16 @@ function del__acc()	{
 
 }
 
+function set__sitename()	{
+
+	global $db;
+	$siteid = $_GET['siteid'];
+	$name = $_GET['name'];
+
+	pg_query_params($db, 'update sites set name=$1 where siteid=$2', array($name, $siteid));
+
+}
+
 function add__toboxes()	{
 
 	global $db, $rows;

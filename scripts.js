@@ -14,6 +14,7 @@ var sites = {};
 function main() {
 
 	var sitelist = d3.select("#sitelist");
+	sitelist.selectAll('*').remove();
 	var tabs = d3.select('#tabs').selectAll('input');
 	sites = {};
 
@@ -28,7 +29,7 @@ function main() {
 
 			var arr = s.split('\t');
 
-			sitelist.append('option').property('value', arr[0]).text(decodeURI(arr[1]));
+			sitelist.append('option').property('value', arr[0]).text(from64(arr[1]));
 
 		});
 		d3.select('#charge input[type="date"]').property('value', (new Date()).toISOString().slice(0,10));
@@ -53,7 +54,7 @@ function main() {
 
 	d3.select("#addsitebutton").on('click', () => {
 
-		var name = encodeURI(d3.select("#addsite").property('value'));
+		var name = to64(d3.select("#addsite").property('value'));
 		fetch(`api/getcsv.php?f=add__site&name=${name}`)
 		.then(res => res.text())
 		.then(res => main());
@@ -91,7 +92,7 @@ function load_data()	{
 				var arr = s.split('\t');
 
 				sites[arr[0]] = {
-					name: arr[1],
+					name: from64(arr[1]),
 					devices: (arr[2] === '\\N') ? 0 : +arr[2],
 					boxes:   (arr[3] === '\\N') ? 0 : +arr[3],
 					inuse:   (arr[5] === '\\N') ? 0 : +arr[5],
