@@ -2,15 +2,14 @@
 -- PostgreSQL database dump
 --
 
-\restrict TyYxe5ZZu6oe6sj4ezqZlPeniSIyBTqIEsd2QvFkKjzHIVByroo5YWWbAhOeiyf
+\restrict Dp5OR8kufNJc7870PemHqVAytmVo4EAzEaiMwzGpB09eJq7zwj2WrXCEVOv2iTt
 
--- Dumped from database version 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
--- Dumped by pg_dump version 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+-- Dumped from database version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+-- Dumped by pg_dump version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
-SET transaction_timeout = 0;
 SET client_encoding = 'UTF8';
 SET standard_conforming_strings = on;
 SELECT pg_catalog.set_config('search_path', '', false);
@@ -73,7 +72,8 @@ CREATE TABLE public.devices (
     siteid integer,
     devid integer DEFAULT nextval('public.devid_seq'::regclass) NOT NULL,
     slots integer,
-    name text
+    name text,
+    flg smallint
 );
 
 
@@ -96,6 +96,13 @@ CREATE TABLE public.log (
 ALTER TABLE public.log OWNER TO eugene;
 
 --
+-- Name: COLUMN log.flg; Type: COMMENT; Schema: public; Owner: eugene
+--
+
+COMMENT ON COLUMN public.log.flg IS '1 - Charge, 2 - Use, 3 - Eject';
+
+
+--
 -- Name: siteid_seq; Type: SEQUENCE; Schema: public; Owner: eugene
 --
 
@@ -115,7 +122,8 @@ ALTER SEQUENCE public.siteid_seq OWNER TO eugene;
 
 CREATE TABLE public.sites (
     siteid integer DEFAULT nextval('public.siteid_seq'::regclass) NOT NULL,
-    name text
+    name text,
+    flg smallint
 );
 
 
@@ -131,7 +139,6 @@ CREATE TABLE public.storage (
     date date,
     accid smallint NOT NULL,
     slot smallint,
-    flg smallint,
     cap smallint
 );
 
@@ -263,8 +270,71 @@ ALTER TABLE ONLY public.usage
 
 
 --
+-- Name: SEQUENCE boxid_seq; Type: ACL; Schema: public; Owner: eugene
+--
+
+GRANT ALL ON SEQUENCE public.boxid_seq TO "www-data";
+
+
+--
+-- Name: TABLE boxes; Type: ACL; Schema: public; Owner: eugene
+--
+
+GRANT ALL ON TABLE public.boxes TO "www-data";
+
+
+--
+-- Name: SEQUENCE devid_seq; Type: ACL; Schema: public; Owner: eugene
+--
+
+GRANT ALL ON SEQUENCE public.devid_seq TO "www-data";
+
+
+--
+-- Name: TABLE devices; Type: ACL; Schema: public; Owner: eugene
+--
+
+GRANT ALL ON TABLE public.devices TO "www-data";
+
+
+--
+-- Name: TABLE log; Type: ACL; Schema: public; Owner: eugene
+--
+
+GRANT ALL ON TABLE public.log TO "www-data";
+
+
+--
+-- Name: SEQUENCE siteid_seq; Type: ACL; Schema: public; Owner: eugene
+--
+
+GRANT ALL ON SEQUENCE public.siteid_seq TO "www-data";
+
+
+--
+-- Name: TABLE sites; Type: ACL; Schema: public; Owner: eugene
+--
+
+GRANT ALL ON TABLE public.sites TO "www-data";
+
+
+--
+-- Name: TABLE storage; Type: ACL; Schema: public; Owner: eugene
+--
+
+GRANT ALL ON TABLE public.storage TO "www-data";
+
+
+--
+-- Name: TABLE usage; Type: ACL; Schema: public; Owner: eugene
+--
+
+GRANT ALL ON TABLE public.usage TO "www-data";
+
+
+--
 -- PostgreSQL database dump complete
 --
 
-\unrestrict TyYxe5ZZu6oe6sj4ezqZlPeniSIyBTqIEsd2QvFkKjzHIVByroo5YWWbAhOeiyf
+\unrestrict Dp5OR8kufNJc7870PemHqVAytmVo4EAzEaiMwzGpB09eJq7zwj2WrXCEVOv2iTt
 

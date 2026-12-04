@@ -92,6 +92,9 @@ function use()	{
 		tb.selectAll('*').remove();
 		actab.forEach( (a,i) => {
 
+			if( ! a.pack )
+				return;
+
 			var tr = tb.append('tr');
 			boxtext(tr, a);
 			a.pack.forEach(p => boxtext(tr,p));

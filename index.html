@@ -103,10 +103,15 @@
 		<table>
 			<thead>
 				<th>Date</th>
-				<th>AccId</th>
+				<th><label>AccId: <input type="number" name="accid" size="4" /></label></th>
 				<th>Capacity</th>
-				<th>Event</th>
-				<th>Device</th>
+				<th><label><select>
+					<option value="0">Event...</option>
+					<option value="1">Charge</option>
+					<option value="2">Use</option>
+					<option value="3">Eject</option>
+				</select></label></th>
+				<th><label>Device: <select></select></th>
 			</thead>
 			<tbody id="logstab">
 			</tbody>
