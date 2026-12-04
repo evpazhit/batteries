@@ -29,14 +29,6 @@ function main() {
 			var arr = s.split('\t');
 
 			sitelist.append('option').property('value', arr[0]).text(decodeURI(arr[1]));
-			sites[arr[0]] = {
-				name: arr[1],
-				devices: +arr[2],
-				boxes: +arr[3],
-				inuse: +arr[4],
-				instor: +arr[5],
-				total: +arr[6]
-			};
 
 		});
 		d3.select('#charge input[type="date"]').property('value', (new Date()).toISOString().slice(0,10));
@@ -86,6 +78,33 @@ function load_data()	{
 	logs.length = 0;
 
 	var proms = [];
+	
+	proms.push(fetch("api/getcsv.php?f=get__sitestat")
+		.then(res => res.text())
+		.then(res => {
+
+			res.split('\n').forEach(s => {
+
+				if(s.length === 0)
+					return;
+
+				var arr = s.split('\t');
+
+				sites[arr[0]] = {
+					name: arr[1],
+					devices: (arr[2] === '\\N') ? 0 : +arr[2],
+					boxes:   (arr[3] === '\\N') ? 0 : +arr[3],
+					inuse:   (arr[5] === '\\N') ? 0 : +arr[5],
+					instor:  (arr[6] === '\\N') ? 0 : +arr[6],
+					total:   (arr[4] === '\\N') ? 0 : +arr[4]
+				};
+
+			});
+
+		})
+
+	);
+
 	proms.push(fetch("api/getcsv.php?f=get__storage&siteid=" + siteid)
 		.then( res => res.text() )
 		.then( res => {

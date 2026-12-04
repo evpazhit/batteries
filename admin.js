@@ -31,8 +31,8 @@ function admin()	{
 		tr.append('td').text(s.inuse);
 		tr.append('td').text(s.instor);
 		tr.append('td').text(s.total - s.inuse - s.instor);
-		tr.append('td').text(s.boxes);
 		tr.append('td').text(s.devices);
+		tr.append('td').text(s.boxes);
 		tr.append('td')
 			.append('button')
 			.property('name', 'delete')

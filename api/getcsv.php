@@ -24,26 +24,39 @@ if( preg_match('/^(get|add|del|use|set)__/', $_GET['f']) )
 echo implode($rows);
 
 
-
 function get__sites()	{
 
 	global $db, $rows;
+	$rows = pg_copy_to($db, "(" . "select siteid,name from sites order by 1" . ")", chr(9));
+
+}
+
+function get__sitestat()	{
+
+	global $db, $rows;
 	$rows = pg_copy_to($db, "(" . "
-		select 
-			siteid,
-			sites.name,
-			count(distinct devices.devid) as devices,
-			count(distinct boxes.boxid) as boxes,
-			count(distinct usage.accid) as inuse,
-			count(distinct storage.accid) as instor,
-			count(distinct log.accid) as total 
-		from sites 
-		left join devices using(siteid) 
-		left join boxes using(siteid) 
-		left join usage using(siteid) 
-		left join storage using(siteid) 
-		left join log using(siteid) 
-		group by 1,2
+
+with 
+	tab1 as (select siteid,count(*) as devices from devices group by 1),
+	tab2 as (select siteid,count(*) as boxes from boxes group by 1),
+	tab3 as (select siteid,count(distinct accid) as total from log group by 1),
+	tab4 as (select siteid,count(*) as inuse from usage group by 1),
+	tab5 as (select siteid,count(*) as instor from storage group by 1)
+select 
+	siteid,
+	name,
+	devices,
+	boxes,
+	total,
+	inuse,
+	instor
+from sites 
+left join tab1 using (siteid)
+left join tab2 using (siteid)
+left join tab3 using (siteid)
+left join tab4 using (siteid)
+left join tab5 using (siteid)
+
 	" . ")", chr(9));
 
 }
