@@ -1,21 +1,25 @@
 
 function admin()	{
 
-	var acclist = d3.select("#retireacc");
-	acclist.selectAll('*').remove();
-
+	var ratab = d3.select("#retireacc");
+	ratab.selectAll('*').remove();
+	
 	ejected.forEach(e => {
 
-		acclist.append('span').classed('retireid', true).text(e);
+		var tr = ratab.append('tr');
+		tr.append('td').text(e);
+		tr.append('td').append('button').attr('data-id', e).property('name', 'retire').text('Retire');
 
 	});
 
-	acclist.selectAll('span').on('click', e => {
+	ratab.selectAll('button[name="retire"]').on('click', e => {
 
-		var acc = e.target.textContent;
-		fetch(`api/getcsv.php?f=del__acc&siteid=${siteid}&acc=${acc}`)
-		.then(res => res.text())
-		.then( () => load_data() );
+		ratab.selectAll('button[name="retire"]').property('disabled', true);
+		var acc = e.target.dataset.id;
+		sure(d3.select(e.target), () => 
+			fetch(`api/getcsv.php?f=del__acc&siteid=${siteid}&acc=${acc}`)
+			.then(res => res.text())
+			.then( () => load_data()), admin);
 
 	});
 
