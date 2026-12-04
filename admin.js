@@ -63,5 +63,13 @@ function admin()	{
 
 	editname(tab, sites, drawname, admin, fetchfunc);
 
+	tab.selectAll('button[name="delete"]').on('click', e => {
+
+		fetch('api/getcsv.php?f=del__site&siteid=' + e.target.dataset.id)
+		.then(res => res.text())
+		.then(res => main());
+
+	});
+
 }
 

@@ -29,7 +29,8 @@ function main() {
 
 			var arr = s.split('\t');
 
-			sitelist.append('option').property('value', arr[0]).text(from64(arr[1]));
+			if(+arr[2])
+				sitelist.append('option').property('value', arr[0]).text(from64(arr[1]));
 
 		});
 		d3.select('#charge input[type="date"]').property('value', (new Date()).toISOString().slice(0,10));

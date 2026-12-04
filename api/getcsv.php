@@ -27,7 +27,7 @@ echo implode($rows);
 function get__sites()	{
 
 	global $db, $rows;
-	$rows = pg_copy_to($db, "(" . "select siteid,name from sites order by 1" . ")", chr(9));
+	$rows = pg_copy_to($db, "(" . "select siteid,name,flg from sites where flg=1 order by 1" . ")", chr(9));
 
 }
 
@@ -56,6 +56,7 @@ left join tab2 using (siteid)
 left join tab3 using (siteid)
 left join tab4 using (siteid)
 left join tab5 using (siteid)
+where sites.flg=1
 
 	" . ")", chr(9));
 
@@ -67,9 +68,19 @@ function add__site()		{
 
 	global $db, $rows;
 
-	pg_query_params($db, 'insert into sites(name) values($1) on conflict do nothing', array($_GET['name']));
+	pg_query_params($db, 'insert into sites(name,flg) values($1,1) on conflict do nothing', array($_GET['name']));
 
 }
+
+function del__site()	{
+
+	global $db;
+	$siteid = $_GET['siteid'];
+
+	pg_query_params($db, 'update sites set flg=0 where siteid=$1', array($siteid));
+
+}
+
 
 function del__box()	{
 
