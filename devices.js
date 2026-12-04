@@ -16,6 +16,9 @@ function devices()	{
 		var row = tab.append('tr');
 		var d = devlist[k];
 
+		if(d.flg === 0)
+			return;
+
 		var span = row.append('td').append('span');
 		drawname(span, k);
 
@@ -66,22 +69,15 @@ function devices()	{
 	tab.selectAll('button[name="retire"]').on('click', e => {
 
 		var id = e.target.dataset.id;
-		sure(d3.select(e.target), () => console.log(id), devices);
+		tab.selectAll('button[name="retire"]').property('disabled', true);
+		sure(d3.select(e.target), () => 
+			fetch(`api/getcsv.php?f=set__retired&siteid=${siteid}&devid=${id}`)
+			.then(res => res.text())
+			.then(res => load_data()), devices);
 
 	});
 
-}
-
-function sure(target, ifyes, ifno)	{
-
-	var text = target.text();
-	var par = d3.select(target.node().parentNode);
-	target.remove();
-
-	par.append('span').text(text + '?');
-	par.append('button').text('Yes').on('click', ifyes);
-	par.append('button').text('No').on('click', ifno);
+	tab.selectAll('button[name="retire"]').property('disabled', false);
 
 }
-
 

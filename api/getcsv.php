@@ -37,7 +37,7 @@ function get__sitestat()	{
 	$rows = pg_copy_to($db, "(" . "
 
 with 
-	tab1 as (select siteid,count(*) as devices from devices group by 1),
+	tab1 as (select siteid,count(*) as devices from devices where flg=1 group by 1),
 	tab2 as (select siteid,count(*) as boxes from boxes group by 1),
 	tab3 as (select siteid,count(distinct accid) as total from log group by 1),
 	tab4 as (select siteid,count(*) as inuse from usage group by 1),
@@ -115,7 +115,7 @@ function get__devices()	{
 	global $db, $rows;
 	$siteid = $_GET['siteid'];
 
-	$rows = pg_copy_to($db, "(" . "select devid,name,slots from devices where siteid=$siteid" . ")", chr(9));
+	$rows = pg_copy_to($db, "(" . "select devid,name,slots,flg from devices where siteid=$siteid" . ")", chr(9));
 
 }
 
@@ -247,6 +247,17 @@ function set__devname()	{
 
 }
 
+function set__retired()	{
+
+	global $db;
+	$siteid = $_GET['siteid'];
+	$devid = $_GET['devid'];
+
+	pg_query_params($db, 'update devices set flg=0 where siteid=$1 and devid=$2',
+		array($siteid, $devid));
+
+}
+
 function set__boxname()	{
 
 	global $db;
@@ -266,7 +277,7 @@ function add__todevices()	{
 	$name = $_GET['name'];
 	$slots = $_GET['slots'];
 
-	pg_query_params($db, 'insert into devices(siteid,name,slots) values($1,$2,$3)', 
+	pg_query_params($db, 'insert into devices(siteid,name,slots,flg) values($1,$2,$3,1)', 
 		array($siteid, $name, $slots));
 
 }

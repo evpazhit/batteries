@@ -166,7 +166,8 @@ function load_data()	{
 				var arr = s.split('\t');
 				devlist[arr[0]] = {
 					name: from64(arr[1]),
-					slots: +arr[2]
+					slots: +arr[2],
+					flg: +arr[3]
 				};
 
 			});
@@ -306,6 +307,19 @@ function editname(tab, list, nameFunc, selfFunc, fetchFunc)	{
 		tab.selectAll('button[name="edit"]').property('disabled', true);
 
 	});
+
+}
+
+
+function sure(target, ifyes, ifno)	{
+
+	var text = target.text();
+	var par = d3.select(target.node().parentNode);
+	target.remove();
+
+	par.append('span').text(text + '?');
+	par.append('button').text('Yes').on('click', ifyes);
+	par.append('button').text('No').on('click', ifno);
 
 }
 

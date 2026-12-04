@@ -39,10 +39,11 @@ function boxes()	{
 
 	tab.selectAll('button[name="delete"]').on('click', e => {
 		var boxid = e.target.dataset.id;
-		d3.select(e).property('disabled', true);
+		tab.selectAll('button[name="delete"]').property('disabled', true);
 	
-		fetch(`api/getcsv.php?f=del__box&siteid=${siteid}&boxid=${boxid}`)
-		.then( () => load_data());
+		sure(d3.select(e.target), () =>
+			fetch(`api/getcsv.php?f=del__box&siteid=${siteid}&boxid=${boxid}`)
+			.then( () => load_data()), boxes);
 	
 	});
 
