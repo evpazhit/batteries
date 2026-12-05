@@ -101,9 +101,9 @@
 	<div id="log" class="hidden">
 		<h2>Log</h2>
 		<table>
-			<thead>
+			<thead id="loghead">
 				<th>Date</th>
-				<th><label>AccId: <input type="number" name="accid" size="4" /></label></th>
+				<th><label>AccId: <input type="number" name="accid" size="4" min="1" /></label></th>
 				<th>Capacity</th>
 				<th><label><select>
 					<option value="0">Event...</option>
@@ -116,6 +116,9 @@
 			<tbody id="logstab">
 			</tbody>
 		</table>
+		<div id="accpopup">
+			<h3>Select AccId</h3>
+		</div>
 	</div>
 
 	<div id="admin" class="hidden">
