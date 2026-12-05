@@ -34,17 +34,35 @@ function log()	{
 	if(n === 0)
 		n = 1;
 	var w = (n / Math.sqrt(n)) | 0;
-	console.log(n, w, acclist);
+	d3.select('#acclegend').attr("colspan", w);
+
+	n = 0;
+	var acctab = d3.select("#acctab");
+	acctab.selectAll('*').remove();
+	var tr;
+
+	acctab.append('tr').append('td').attr("tabindex", 0).attr("colspan", w).text('Clear');
+	Object.keys(acclist).sort((a,b) => (+a - +b)).forEach(a => {
+
+		if(n === 0)	{
+			tr = acctab.append('tr');
+			n = w;
+		}
+		tr.append('td').attr("tabindex", 0).classed('flg' + acclist[a].flg, true).text(a);
+		n--;
+	});
+
+	acctab.on('click', e => console.log('cl', e));
 
 	accidsel.on('focusin', () => {
 
 		d3.select("#accpopup").style('display', null);
 		console.log('in');
 
-	}).on('focusout', () => {
+	}).on('focusout', (e) => {
 
 		d3.select("#accpopup").style('display', 'none');
-		console.log('out');
+		console.log('out', e);
 
 	}).on('change', log);
 

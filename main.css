@@ -73,12 +73,31 @@ body {
 	position: absolute;
 	border: 1px solid #ddd;
 	border-radius: 5px;
-	padding: 0px 10px 10px;
+	padding: 5px 10px 5px;
 	cursor: default;
 	width: auto;
 	background-color: #ccc;
 	top: 75px;
 	left: 166px;
+}
+
+#acctab td {
+	width: 40px;
+	text-align: center;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.flg1 {
+	background-color: #2200ff6b;
+}
+
+.flg2 {
+	background-color: #22ff006b;
+}
+
+.flg3 {
+	background-color: #ff00006b;
 }
 
 
