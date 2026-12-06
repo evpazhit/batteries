@@ -8,11 +8,17 @@ function log()	{
 	tab.selectAll('*').remove();
 
 	var devtab = d3.select("#devtab");
+	var devsel = devtab.property('value');
+	if(devsel === "")
+		devsel = 0;
+
 	devtab.selectAll('*').remove();
 
+	devtab.append('option').property('value', 0).text('All');
 	Object.keys(devlist).forEach(k => {
 		devtab.append('option').property('value', k).text(devlist[k].name);
 	});
+	devtab.property('value', devsel);
 
 	var ev = [ '', 'Charged', "Put to", "Ejected from" ];
 	var acclist = {};
@@ -25,6 +31,9 @@ function log()	{
 	logs.forEach(l => {
 
 		if(acc > 0 && acc != l.acc)
+			return;
+
+		if(devsel > 0 && l.dev !== devsel)
 			return;
 
 		var tr = tab.append('tr');
@@ -93,6 +102,7 @@ function log()	{
 
 	}).on('change', log);
 	
+	devtab.on('change', log);
 
 
 }
