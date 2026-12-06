@@ -1,0 +1,6 @@
+<?php
+
+$DBCONNECT = "dbname=accs user=www-data port=6432";
+
+?>
+
