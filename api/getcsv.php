@@ -3,6 +3,8 @@
 header('Content-type: text/csv');
 header("Cache-control: private");
 
+require 'config.php';
+
 foreach ($_GET as $k => $v)     {
 
 	if(preg_match('/[^0-9a-z_-]/', $k) ||
@@ -13,7 +15,7 @@ foreach ($_GET as $k => $v)     {
 }
 
 
-$db = pg_pconnect("dbname=accs user=www-data port=6432")
+$db = pg_pconnect($DBCONNECT)
 	or die("could not connect to DB\n");
 
 $rows = array();
