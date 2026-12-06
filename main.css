@@ -8,8 +8,30 @@ body {
     background-color: #eee;
 }
 
+table {
+	border: 2px solid #bbb;
+	border-collapse: collapse;
+}
+
+th,td {
+	border: 1px solid #bbb;
+	border-collapse: collapse;
+}
+
+th {
+	padding: 0px 5px;
+}
+
+.thhead {
+	background-color: #ddd;
+}
+
 .hidden {
 	display: none;
+}
+
+.gray {
+	color: #888;
 }
 
 .free {
@@ -27,24 +49,82 @@ body {
 	text-align: right;
 }
 
+#usetab {
+	margin-top: 15px;
+}
+
 #usetab td {
 	text-align: right;
 	padding-left: 12px;
+	padding-right: 6px;
+}
+
+#addbox {
+	margin-top: 15px;
+}
+
+#boxes th {
+	padding: 0px 15px;
+}
+
+#boxes td {
+	padding: 0px 6px;
+}
+
+#boxes td:nth-child(n+2) {
+	text-align: right;
+}
+
+#boxes button {
+	margin-right: 6px;
+	margin-left: 6px;
+	padding: 0px 10px;
+	font-size: 80%;
+}
+
+#devices button {
+	margin-right: 6px;
+	margin-left: 6px;
+	padding: 0px 10px;
+	font-size: 80%;
+}
+
+#devices td:nth-child(2), #devices td:nth-child(3) {
+	text-align: right;
+}
+
+#devices td {
+	padding: 0px 6px;
 }
 
 .accid {
 	background-color: #ccc;
 	font-weight: bold;
+	border-left: solid 2px #bbb;
 }
 
 #usetab .delta {
 	background-color: #12c91254;
 	padding-left: 25px;
+	border-left: solid 2px #bbb;
 }
 
 .idlist	{
-	padding-left: 10px;
+	padding: 0px 6px;
+	margin-left: 6px;
 	font-weight: bold;
+}
+
+#adddev	{
+	margin-top: 15px;
+}
+
+#logstab td {
+	padding: 0px 6px;
+}
+
+#logstab td:nth-child(2), #logstab td:nth-child(3) {
+	text-align: right;
 }
 
 .freeid	{
@@ -86,16 +166,43 @@ body {
 	white-space: nowrap;
 }
 
+#admindel td {
+	padding: 0px 6px;
+}
+
+#admindel td:nth-child(1)	{
+	text-align: right;
+}
+
+#sitetab td {
+	padding: 0px 6px;
+}
+
+#sitetab td:nth-child(n+2) {
+	text-align: right;
+}
+
+#sitetab button {
+	margin-right: 6px;
+	margin-left: 6px;
+	padding: 0px 10px;
+	font-size: 80%;
+}
+
+#admin button {
+	font-size: 80%;
+}
+
 .flg1 {
-	background-color: #2200ff6b;
+	background-color: #ff540033;
 }
 
 .flg2 {
-	background-color: #22ff006b;
+	background-color: #0058ff2b;
 }
 
 .flg3 {
-	background-color: #ff00006b;
+	background-color: #ffd70047;
 }
 
 

@@ -22,7 +22,7 @@ function boxes()	{
 
 		row.append('td').text(b.slots);
 		row.append('td').text(free);
-		row.append('td').text(k);
+		row.append('td').classed('gray', true).text(k);
 		row.append('td').append('button').attr('data-id', k).property('disabled', b.slots !== free).property('name', 'delete').text('Delete');
 	
 	});

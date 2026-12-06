@@ -23,11 +23,11 @@ function devices()	{
 		drawname(span, k);
 
 		row.append('td').text(d.slots);
-		row.append('td').text(k);
+		row.append('td').classed('gray', true).text(k);
 		if(usage[k])	{
 
 			var str = usage[k].date + ":";
-			usage[k].accs.forEach(a => str += `<span class="idlist">${a}</span>`);
+			usage[k].accs.forEach(a => str += `<span class="flg2 idlist">${a}</span>`);
 			row.append('td').html(str);
 			row.append('td').append('button').property('name', 'eject').attr("data-id", k).text('Eject');
 		} else	{

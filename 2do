@@ -4,7 +4,7 @@
 4. + Remove empty site
 5. + Inactivate device
 6. - Edit storage cell
-7. Log filters (AccId, device)
+7. + Log filters (AccId, device, event)
 8. Download data
 9. Backup/restore
 

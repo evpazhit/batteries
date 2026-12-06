@@ -7,7 +7,7 @@ function admin()	{
 	ejected.forEach(e => {
 
 		var tr = ratab.append('tr');
-		tr.append('td').text(e);
+		tr.append('td').classed('flg3', true).text(e);
 		tr.append('td').append('button').attr('data-id', e).property('name', 'retire').text('Retire');
 
 	});
@@ -41,7 +41,7 @@ function admin()	{
 		var span = tr.append('td').append('span');
 		drawname(span, k);
 
-		tr.append('td').text(k);
+		tr.append('td').classed('gray', true).text(k);
 		tr.append('td').text(s.total);
 		tr.append('td').text(s.inuse);
 		tr.append('td').text(s.instor);

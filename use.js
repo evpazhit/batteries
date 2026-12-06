@@ -82,7 +82,7 @@ function use()	{
 
 		function boxtext(tr, b)	{
 
-			tr.append('td').classed('accid', true).text(`${b.acc}`);
+			tr.append('td').classed('flg2', true).text(`${b.acc}`);
 			tr.append('td').text(`${boxlist[accbox[b.acc].boxid].name} (${accbox[b.acc].slot})`);
 			tr.append('td').text(`${b.cap}`);
 

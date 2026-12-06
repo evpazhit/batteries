@@ -18,7 +18,7 @@ function charge()	{
 
 	var maxslots = Math.max(...Object.keys(boxlist).map(s => boxlist[s].slots), 0);
 
-	th.append('th').text('Slot');
+	th.append('th').classed('thhead', true).text('Slot');
 	for(i = 1; i <= maxslots; i++)
 		th.append('th').text(i);
 
@@ -36,7 +36,7 @@ function charge()	{
 
 	storage.forEach(s => {
 
-		d3.select(`#box-${s.boxid}-slot-${s.slot}`).classed('free', false ).text(`${s.acc}: ${s.cap}`);
+		d3.select(`#box-${s.boxid}-slot-${s.slot}`).classed('free', false ).classed('flg1', true).text(`${s.acc}: ${s.cap}`);
 
 	});
 
@@ -125,7 +125,7 @@ function charge()	{
 
 	var ej=d3.select("#ejected");
 	ej.selectAll('*').remove();
-	ejected.forEach(a => ej.append("span").classed('freeid', true).text(a));
+	ejected.forEach(a => ej.append("span").classed('flg3 idlist', true).text(a));
 	ej.on('click', e => set_accid(e.target.textContent));
 
 	var free = d3.select("#freeids");

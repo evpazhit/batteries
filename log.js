@@ -40,7 +40,7 @@ function log()	{
 		if(evsel > 0 && l.flg !== evsel)
 			return;
 
-		var tr = tab.append('tr');
+		var tr = tab.append('tr').classed('flg'+l.flg, true);
 		tr.append('td').text(l.date.toLocaleString("ru-ru", {dateStyle: "short", timeStyle: "short" }));
 		tr.append('td').text(l.acc);
 		tr.append('td').text(l.cap ? l.cap : '-');
