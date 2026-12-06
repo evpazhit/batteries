@@ -152,7 +152,7 @@ th {
 	padding: 5px 10px 5px;
 	cursor: default;
 	width: auto;
-	background-color: #ccc;
+	background-color: #e6ffdb;
 }
 
 #acctab td {
@@ -164,6 +164,11 @@ th {
 
 #acclegend {
 	white-space: nowrap;
+}
+
+#acclegend span {
+	padding: 0px 8px;
+	margin: 0px 3px;
 }
 
 #admindel td {
