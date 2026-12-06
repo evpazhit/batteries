@@ -100,10 +100,13 @@
 
 	<div id="log" class="hidden">
 		<h2>Log</h2>
+		
 		<table>
 			<thead id="loghead">
-				<th>Date</th>
-				<th><label>AccId: <input type="number" name="accid" size="4" min="1" /></label></th>
+				<tr><th>Date</th>
+				<th><label>AccId: <input type="number" name="accid" size="4" min="1" />
+					</label>
+				</th>
 				<th>Capacity</th>
 				<th><label><select>
 					<option value="0">Event...</option>
@@ -111,21 +114,24 @@
 					<option value="2">Use</option>
 					<option value="3">Eject</option>
 				</select></label></th>
-				<th><label>Device: <select></select></th>
+				<th><label>Device: <select id="devtab"></select></th></tr>
 			</thead>
 			<tbody id="logstab">
 			</tbody>
+			<tfoot><tr><td>
+				<div id="accpopup">
+					<table>
+						<tbody id="acctab"></tbody>
+						<tfoot><tr><td id="acclegend"><hr />
+							<span class="flg1">In&nbsp;Box</span>
+							<span class="flg2">Used</span>
+							<span class="flg3">Ejected</span>
+						</td></tr></tfoot>
+					</table>
+				</div>
+			</td></tr></tfoot>
 		</table>
-		<div id="accpopup">
-			<table>
-				<tbody id="acctab"></tbody>
-				<tfoot><tr><td id="acclegend"><hr />Legend:
-					<span class="flg1">In Box</span>
-					<span class="flg2">Used</span>
-					<span class="flg3">Ejected</span>
-				</td></tr></tfoot>
-			</table>
-		</div>
+
 	</div>
 
 	<div id="admin" class="hidden">

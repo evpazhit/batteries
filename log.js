@@ -1,11 +1,22 @@
 
 function log()	{
 
+	var accpopup = d3.select("#accpopup");
+	accpopup.style('display', 'none');
+
 	var tab = d3.select("#logstab");
 	tab.selectAll('*').remove();
 
+	var devtab = d3.select("#devtab");
+	devtab.selectAll('*').remove();
+
+	Object.keys(devlist).forEach(k => {
+		devtab.append('option').property('value', k).text(devlist[k].name);
+	});
+
 	var ev = [ '', 'Charged', "Put to", "Ejected from" ];
 	var acclist = {};
+
 	var accidsel = d3.select('#loghead input[name="accid"]');
 
 	var acc = accidsel.property('value');
@@ -28,8 +39,6 @@ function log()	{
 
 	});
 
-	d3.select("#accpopup").style('display', 'none');
-
 	var n = Object.keys(acclist).length | 0;
 	if(n === 0)
 		n = 1;
@@ -41,7 +50,7 @@ function log()	{
 	acctab.selectAll('*').remove();
 	var tr;
 
-	acctab.append('tr').append('td').attr("tabindex", 0).attr("colspan", w).text('Clear');
+	acctab.append('tr').append('td').attr("tabindex", 0).attr("colspan", w).text('All');
 	Object.keys(acclist).sort((a,b) => (+a - +b)).forEach(a => {
 
 		if(n === 0)	{
@@ -52,18 +61,38 @@ function log()	{
 		n--;
 	});
 
-	acctab.on('click', e => console.log('cl', e));
+	function selectacc(target)	{
+	
+		var acc = target.outerText;
+		if(acc=== 'All')
+			acc = "";
+		accidsel.property('value', acc);
+		d3.select("#accpopup").style('display', 'none');
+		log();
+	
+	}
+
+	acctab.on('click', e => selectacc(e.target));
 
 	accidsel.on('focusin', () => {
 
 		d3.select("#accpopup").style('display', null);
-		console.log('in');
+	
+		var x = accidsel.node().getBoundingClientRect().x;
+		var y = accidsel.node().getBoundingClientRect().y;
+		var h = accidsel.node().getBoundingClientRect().height;
+		accpopup.style("left", +x + 'px');
+		accpopup.style("top", +y + +h + 'px');
 
 	}).on('focusout', (e) => {
 
+		if(e.relatedTarget)
+			selectacc(e.relatedTarget);
+
 		d3.select("#accpopup").style('display', 'none');
-		console.log('out', e);
 
 	}).on('change', log);
+	
+
 
 }

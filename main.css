@@ -65,10 +65,6 @@ body {
 	cursor: pointer;
 }
 
-#log {
-	position: relative;
-}
-
 #accpopup {
 	position: absolute;
 	border: 1px solid #ddd;
@@ -77,8 +73,6 @@ body {
 	cursor: default;
 	width: auto;
 	background-color: #ccc;
-	top: 75px;
-	left: 166px;
 }
 
 #acctab td {
@@ -86,6 +80,10 @@ body {
 	text-align: center;
 	font-weight: bold;
 	cursor: pointer;
+}
+
+#acclegend {
+	white-space: nowrap;
 }
 
 .flg1 {
