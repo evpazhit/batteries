@@ -27,6 +27,7 @@ function log()	{
 
 	var acc = accidsel.property('value');
 	acc = (acc === "") ? 0 : +acc;
+	var evsel = d3.select("#evsel").property('value');
 
 	logs.forEach(l => {
 
@@ -34,6 +35,9 @@ function log()	{
 			return;
 
 		if(devsel > 0 && l.dev !== devsel)
+			return;
+
+		if(evsel > 0 && l.flg !== evsel)
 			return;
 
 		var tr = tab.append('tr');
@@ -103,6 +107,7 @@ function log()	{
 	}).on('change', log);
 	
 	devtab.on('change', log);
+	d3.select("#evsel").on('change', log);
 
 
 }
