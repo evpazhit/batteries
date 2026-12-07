@@ -309,5 +309,23 @@ function use__acc()	{
 
 }
 
+function get__hash()	{
+
+	global $db, $rows;
+
+	foreach(hash_hmac_algos() as $alg)	{
+
+		array_push($rows, $alg . ": " . 
+#			substr(
+				str_replace(
+					array("l","1","0","O"), "", base_convert(hash_hmac($alg, "data", "key",false), 16, 36)
+				)
+#				, 0, 10) 
+				. "\t");
+
+	}
+
+}
+
 ?>
 

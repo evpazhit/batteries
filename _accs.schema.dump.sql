@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict Dp5OR8kufNJc7870PemHqVAytmVo4EAzEaiMwzGpB09eJq7zwj2WrXCEVOv2iTt
+\restrict cyHsBOdvgy7LYgRgYJ77uMyTgWzlIDukMIYinNmZqKYrFfLaxjkJ8Be0kxCT9td
 
 -- Dumped from database version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
 -- Dumped by pg_dump version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
@@ -72,8 +72,8 @@ CREATE TABLE public.devices (
     siteid integer,
     devid integer DEFAULT nextval('public.devid_seq'::regclass) NOT NULL,
     slots integer,
-    name text,
-    flg smallint
+    flg smallint,
+    name text
 );
 
 
@@ -122,8 +122,8 @@ ALTER SEQUENCE public.siteid_seq OWNER TO eugene;
 
 CREATE TABLE public.sites (
     siteid integer DEFAULT nextval('public.siteid_seq'::regclass) NOT NULL,
-    name text,
-    flg smallint
+    flg smallint,
+    name text
 );
 
 
@@ -336,5 +336,5 @@ GRANT ALL ON TABLE public.usage TO "www-data";
 -- PostgreSQL database dump complete
 --
 
-\unrestrict Dp5OR8kufNJc7870PemHqVAytmVo4EAzEaiMwzGpB09eJq7zwj2WrXCEVOv2iTt
+\unrestrict cyHsBOdvgy7LYgRgYJ77uMyTgWzlIDukMIYinNmZqKYrFfLaxjkJ8Be0kxCT9td
 
