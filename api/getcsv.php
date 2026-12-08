@@ -26,8 +26,21 @@ else
 	die("func?");
 
 $key = strtolower($_GET['k']);
-if(strlen($key) != 10)
-	die("key?");
+
+if($f != 'get__hash')	{
+	
+	if(strlen($key) != 10)
+		die("key?");
+
+	if($f != 'get__sites' && $f != 'add__site' && $f != 'get__sitestat') {
+
+		$res = pg_fetch_row(pg_query_params($db, "select 1 from sites where siteid=$1 and key=$2", array($_GET['siteid'], $key)));
+		if($res[0] != "1")
+			die("site?");
+
+	}
+
+}
 
 $f();
 
@@ -36,14 +49,14 @@ echo implode($rows);
 
 function get__sites()	{
 
-	global $db, $rows;
+	global $db, $rows, $key;
 	$rows = pg_copy_to($db, "(" . "select siteid,name,flg from sites where flg=1 and key='$key' order by 1" . ")", chr(9));
 
 }
 
 function get__sitestat()	{
 
-	global $db, $rows;
+	global $db, $rows, $key;
 	$rows = pg_copy_to($db, "(" . "
 
 with 
@@ -76,18 +89,18 @@ where sites.flg=1 and sites.key='$key'
 
 function add__site()		{
 
-	global $db, $rows;
+	global $db, $rows, $key;
 
-	pg_query_params($db, 'insert into sites(name,flg,key) values($1,1) on conflict do nothing', array($_GET['name'], $key));
+	pg_query_params($db, 'insert into sites(name,flg,key) values($1,1,$2) on conflict do nothing', array($_GET['name'], $key));
 
 }
 
 function del__site()	{
 
-	global $db;
+	global $db, $key;
 	$siteid = $_GET['siteid'];
 
-	pg_query_params($db, 'update sites set flg=0 where siteid=$1', array($siteid));
+	pg_query_params($db, 'update sites set flg=0 where siteid=$1 and key=$2', array($siteid, $key));
 
 }
 

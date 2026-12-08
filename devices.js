@@ -39,7 +39,7 @@ function devices()	{
 
 	function fetchfunc(devid, name)	{
 
-		fetch(`api/getcsv.php?f=set__devname&siteid=${siteid}&devid=${devid}&name=${to64(name)}`)
+		fetch(`api/getcsv.php?f=set__devname&k=${key}&siteid=${siteid}&devid=${devid}&name=${to64(name)}`)
 		.then(res => res.text())
 		.then(res => load_data());
 
@@ -52,7 +52,7 @@ function devices()	{
 		var name = to64(d3.select("#devname").property("value"));
 		var slots = d3.select("#devslots").property("value");
 
-		fetch(`api/getcsv.php?f=add__todevices&siteid=${siteid}&slots=${slots}&name=${name}`)
+		fetch(`api/getcsv.php?f=add__todevices&k=${key}&siteid=${siteid}&slots=${slots}&name=${name}`)
 		.then(res => res.text())
 		.then(res => {
 
@@ -63,7 +63,7 @@ function devices()	{
 	});
 
 	tab.selectAll('button[name="eject"]').on('click', e =>
-		fetch(`api/getcsv.php?f=del__ejected&siteid=${siteid}&devid=${e.target.dataset.id}`)
+		fetch(`api/getcsv.php?f=del__ejected&k=${key}&siteid=${siteid}&devid=${e.target.dataset.id}`)
 		.then( () => load_data()));
 
 	tab.selectAll('button[name="retire"]').on('click', e => {
@@ -71,7 +71,7 @@ function devices()	{
 		var id = e.target.dataset.id;
 		tab.selectAll('button[name="retire"]').property('disabled', true);
 		sure(d3.select(e.target), () => 
-			fetch(`api/getcsv.php?f=set__retired&siteid=${siteid}&devid=${id}`)
+			fetch(`api/getcsv.php?f=set__retired&k=${key}&siteid=${siteid}&devid=${id}`)
 			.then(res => res.text())
 			.then(res => load_data()), devices);
 

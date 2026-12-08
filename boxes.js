@@ -29,7 +29,7 @@ function boxes()	{
 
 	function fetchfunc(boxid, name)	{
 		
-		fetch(`api/getcsv.php?f=set__boxname&siteid=${siteid}&boxid=${boxid}&name=${to64(name)}`)
+		fetch(`api/getcsv.php?f=set__boxname&k=${key}&siteid=${siteid}&boxid=${boxid}&name=${to64(name)}`)
 		.then(res => res.text())
 		.then(res => load_data());
 	
@@ -42,7 +42,7 @@ function boxes()	{
 		tab.selectAll('button[name="delete"]').property('disabled', true);
 	
 		sure(d3.select(e.target), () =>
-			fetch(`api/getcsv.php?f=del__box&siteid=${siteid}&boxid=${boxid}`)
+			fetch(`api/getcsv.php?f=del__box&k=${key}&siteid=${siteid}&boxid=${boxid}`)
 			.then( () => load_data()), boxes);
 	
 	});
@@ -52,7 +52,7 @@ function boxes()	{
 		var name = to64(d3.select("#boxname").property("value"));
 		var slots = d3.select("#slots").property("value");
 
-		fetch(`api/getcsv.php?f=add__toboxes&siteid=${siteid}&slots=${slots}&name=${name}`)
+		fetch(`api/getcsv.php?f=add__toboxes&k=${key}&siteid=${siteid}&slots=${slots}&name=${name}`)
 		.then(res => res.text())
 		.then(res => {
 

@@ -17,7 +17,7 @@ function admin()	{
 		ratab.selectAll('button[name="retire"]').property('disabled', true);
 		var acc = e.target.dataset.id;
 		sure(d3.select(e.target), () => 
-			fetch(`api/getcsv.php?f=del__acc&siteid=${siteid}&acc=${acc}`)
+			fetch(`api/getcsv.php?f=del__acc&k=${key}&siteid=${siteid}&acc=${acc}`)
 			.then(res => res.text())
 			.then( () => load_data()), admin);
 
@@ -59,7 +59,7 @@ function admin()	{
 
 	function fetchfunc(siteid, name)	{
 
-		fetch(`api/getcsv.php?f=set__sitename&siteid=${siteid}&name=${to64(name)}`)
+		fetch(`api/getcsv.php?f=set__sitename&k=${key}&siteid=${siteid}&name=${to64(name)}`)
 		.then(res => res.text())
 		.then(res => main());
 
@@ -69,7 +69,7 @@ function admin()	{
 
 	tab.selectAll('button[name="delete"]').on('click', e => {
 
-		fetch('api/getcsv.php?f=del__site&siteid=' + e.target.dataset.id)
+		fetch(`api/getcsv.php?f=del__site&k=${key}&siteid=${e.target.dataset.id}`)
 		.then(res => res.text())
 		.then(res => main());
 

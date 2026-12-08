@@ -102,8 +102,7 @@ function charge()	{
 			return;
 		}
 
-		var url = "api/getcsv.php?f=add__tostorage&siteid=" + siteid;
-		url += '&boxid=' + boxid;
+		var url = `api/getcsv.php?f=add__tostorage&k=${key}&siteid=${siteid}&boxid=${boxid}`;
 		if( ! d3.select('#charge input[type="checkbox"]').property('checked'))
 			args['date'] = 'now';
 

@@ -23,7 +23,7 @@ function main() {
 	if(key === '')
 		window.location.href = window.location.pathname.replace(/[/][^/]+$/, '/');
 
-	fetch("api/getcsv.php?f=get__sites")
+	fetch("api/getcsv.php?f=get__sites&k="+key)
 	.then(res => res.text())
 	.then(res => {
 
@@ -61,7 +61,7 @@ function main() {
 	d3.select("#addsitebutton").on('click', () => {
 
 		var name = to64(d3.select("#addsite").property('value'));
-		fetch(`api/getcsv.php?f=add__site&name=${name}`)
+		fetch(`api/getcsv.php?f=add__site&k=${key}&name=${name}`)
 		.then(res => res.text())
 		.then(res => main());
 
@@ -86,7 +86,7 @@ function load_data()	{
 
 	var proms = [];
 	
-	proms.push(fetch("api/getcsv.php?f=get__sitestat")
+	proms.push(fetch(`api/getcsv.php?f=get__sitestat&k=${key}`)
 		.then(res => res.text())
 		.then(res => {
 
@@ -112,7 +112,7 @@ function load_data()	{
 
 	);
 
-	proms.push(fetch("api/getcsv.php?f=get__storage&siteid=" + siteid)
+	proms.push(fetch(`api/getcsv.php?f=get__storage&k=${key}&siteid=${siteid}`)
 		.then( res => res.text() )
 		.then( res => {
 
@@ -139,7 +139,7 @@ function load_data()	{
 		})
 	);
 
-	proms.push(fetch("api/getcsv.php?f=get__boxes&siteid=" + siteid)
+	proms.push(fetch(`api/getcsv.php?f=get__boxes&k=${key}&siteid=${siteid}`)
 		.then( res => res.text() )
 		.then( res => {
 
@@ -159,7 +159,7 @@ function load_data()	{
 		})
 	);
 
-	proms.push(fetch("api/getcsv.php?f=get__devices&siteid=" + siteid)
+	proms.push(fetch(`api/getcsv.php?f=get__devices&k=${key}&siteid=${siteid}`)
 		.then(res => res.text())
 		.then(res => {
 
@@ -180,7 +180,7 @@ function load_data()	{
 		})
 	);
 
-	proms.push(fetch("api/getcsv.php?f=get__usage&siteid=" + siteid)
+	proms.push(fetch(`api/getcsv.php?f=get__usage&k=${key}&siteid=${siteid}`)
 		.then(res => res.text())
 		.then(res => {
 
@@ -201,7 +201,7 @@ function load_data()	{
 		})
 	);
 
-	proms.push(fetch("api/getcsv.php?f=get__ejected&siteid=" + siteid)
+	proms.push(fetch(`api/getcsv.php?f=get__ejected&k=${key}&siteid=${siteid}`)
 		.then(res => res.text())
 		.then(res => {
 
@@ -217,7 +217,7 @@ function load_data()	{
 		})
 	);
 
-	proms.push(fetch("api/getcsv.php?f=get__accs&siteid=" + siteid)
+	proms.push(fetch(`api/getcsv.php?f=get__accs&k=${key}&siteid=${siteid}`)
 		.then(res => res.text())
 		.then(res => {
 
@@ -233,7 +233,7 @@ function load_data()	{
 		})
 	);
 
-	proms.push(fetch("api/getcsv.php?f=get__log&siteid=" + siteid)
+	proms.push(fetch(`api/getcsv.php?f=get__log&k=${key}&siteid=${siteid}`)
 		.then(res => res.text())
 		.then(res => {
 
