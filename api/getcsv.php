@@ -21,7 +21,13 @@ $db = pg_pconnect($DBCONNECT)
 $rows = array();
 
 if( preg_match('/^(get|add|del|use|set)__/', $_GET['f']) )
-	$_GET['f']();
+	$f = $_GET['f'];
+else
+	die("func?");
+
+
+
+$f();
 
 echo implode($rows);
 

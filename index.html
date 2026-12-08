@@ -7,166 +7,19 @@
 	<link rel="stylesheet" type="text/css" href="main.css">
 	<link rel="shortcut icon" type="image/x-icon" href="/charging-station-solid-full.svg" />
 	<script src="/d3.v7.min.js"></script>
-	<script src="admin.js"></script>
-	<script src="boxes.js"></script>
-	<script src="charge.js"></script>
-	<script src="devices.js"></script>
-	<script src="log.js"></script>
-	<script src="scripts.js"></script>
-	<script src="use.js"></script>
+	<script src="hash.js"></script>
 </head>
 <body onload="main()">
-
-	<label>Site: <select name="site" id="sitelist">
-		</select></label>
-	<fieldset id="tabs">
-		<label><input type="radio" name="tabs" value="charge" checked />Charge</label>
-		<label><input type="radio" name="tabs" value="use" />Use</label>
-		<label><input type="radio" name="tabs" value="boxes" />Boxes</label>
-		<label><input type="radio" name="tabs" value="devices" />Devices</label>
-		<label><input type="radio" name="tabs" value="log" />Log</label>
-		<label><input type="radio" name="tabs" value="admin" />Admin</label>
+	<h2>Welcome</h2>
+	<p>We do not need store these parameters</p>
+	<fieldset>
+		<label>Nickname/E-mail: <input type="text" id="name" /></label>
+		<label>Password: <input type="password" id="pass" /></label>
+		<button id="login">Login/Create</button>
 	</fieldset>
-	
-	<div id="charge" class="hidden">
-		<h2>Charge</h2>
-		<fieldset>
-			<label>AccId: <input type="number" size="4" min="1" name="acc" /></label>
-			<label>Box: <select id="boxsel"></select>
-			</label>
-			<label>Slot: <input type="number" size="4" min="1" name="slot" /></label>
-			<label>Capacity: <input type="number" size="6" min="1" name="cap" /></label>
-			<label>Date: <input type="checkbox" name="checkbox" /><input type="date" required name="date" /></label>
-			<button type="button">Put</button>
-			<span id="chargeerror"></span>
-		</fieldset>
-		<h2>Storage</h2>
-		<table id="storagetable">
-			<thead>
-			</thead>
-			<tbody>
-			</tbody>
-		</table>
-		<hr />
-		<p>Ejected: <span id="ejected"></span></p>
-		<p>Free AccIds: <span id="freeids"></span></p>
+	<div>
+		Link: <span id="link"></span>
 	</div>
-
-	<div id="use" class="hidden">
-		<h2>Use</h2>
-		<fieldset>
-			<label>Number of elements: <span id="usenum"></span></label>
-			<label>Device: <select id="usedev"></select></label>
-		</fieldset>
-		<table id="usetab">
-			<thead>
-			</thead>
-			<tbody>
-			</tbody>
-		</table>
-	</div>
-
-	<div id="boxes" class="hidden">
-		<h2>Boxes</h2>
-		<table>
-			<thead>
-				<tr><th>Box Name</th><th>Slots</th><th>Free</th><th>BoxId</th><th>Action</th></tr>
-			</thead>
-			<tbody id="boxlist">
-			</tbody>
-		</table>
-		<fieldset id="addbox">
-			<label>Box name: <input type="text" minlength="1" size="20" id="boxname" /></label>
-			<label>Slots: <input type="number" value="4" size="4" maxlength=4 id="slots" /></label>
-			<button>Add</button>
-		</fieldset>
-		
-	</div>
-
-	<div id="devices" class="hidden">
-		<h2>Device list</h2>
-		<table>
-			<thead>
-				<tr><th>Device Name</th><th>Slots</th><th>DevId</th><th>In use</th><th>Action</th></tr>
-			</thead>
-			<tbody id="devlist">
-			</tbody>
-		</table>
-		<fieldset id="adddev">
-			<label>Device name: <input type="text" minlength="1" size="30" id="devname"/></label>
-			<label>Slots: <input type="number" value="4" size="4" maxlength=4 id="devslots" /></label>
-			<button>Add device</button>
-		</fieldset>
-	</div>
-
-	<div id="log" class="hidden">
-		<h2>Log</h2>
-		
-		<table>
-			<thead id="loghead">
-				<tr><th>Date</th>
-				<th><label>AccId: <input type="number" name="accid" size="4" min="1" />
-					</label>
-				</th>
-				<th>Capacity</th>
-				<th><label><select id="evsel">
-					<option value="0">All events</option>
-					<option value="1">Charge</option>
-					<option value="2">Put to</option>
-					<option value="3">Eject</option>
-				</select></label></th>
-				<th><label>Device: <select id="devtab"></select></th></tr>
-			</thead>
-			<tbody id="logstab">
-			</tbody>
-			<tfoot><tr><td>
-				<div id="accpopup">
-					<table>
-						<tbody id="acctab"></tbody>
-						<tfoot><tr><td id="acclegend"><hr />
-							<span class="flg1">In&nbsp;Box</span>
-							<span class="flg2">Used</span>
-							<span class="flg3">Ejected</span>
-						</td></tr></tfoot>
-					</table>
-				</div>
-			</td></tr></tfoot>
-		</table>
-
-	</div>
-
-	<div id="admin" class="hidden">
-		<h2>Admin</h2>
-		<h3>Retire bad batteries</h3>
-		<table id="admindel">
-			<thead>
-				<th>AccId</th>
-				<th>Action</th>
-			</thead>
-			<tbody id="retireacc">
-			</tbody>
-		</table>
-		<div>Warning: this will remove all the information about battery, including logs!</div>
-		<h3>Sites</h3>
-		<table>
-			<thead>
-				<th>Site</th>
-				<th>SiteId</th>
-				<th>Total Accs</th>
-				<th>In use</th>
-				<th>In Storage</th>
-				<th>Ejected</th>
-				<th>Devices</th>
-				<th>Boxes</th>
-				<th>Action</th>
-			</thead>
-			<tbody id="sitetab">
-			</tbody>
-		</table>
-		<p><label>New site: <input type="text" id="addsite" /><button id="addsitebutton">Add</button></label></p>
-
-	</div>
-
 </body>
 </html>
 
