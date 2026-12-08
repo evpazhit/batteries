@@ -10,6 +10,7 @@ var ejected = [];	// list of ejected accid
 var accs = [];
 var logs = [];
 var sites = {};
+var key = '';
 
 function main() {
 
@@ -17,6 +18,10 @@ function main() {
 	sitelist.selectAll('*').remove();
 	var tabs = d3.select('#tabs').selectAll('input');
 	sites = {};
+
+	key = window.location.search.replace(/.*k=(\w{10}).*/, '$1');
+	if(key === '')
+		window.location.href = window.location.pathname.replace(/[/][^/]+$/, '/');
 
 	fetch("api/getcsv.php?f=get__sites")
 	.then(res => res.text())
