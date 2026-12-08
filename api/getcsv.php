@@ -50,6 +50,7 @@ echo implode($rows);
 function get__sites()	{
 
 	global $db, $rows, $key;
+	usleep(50000);	# 50 ms
 	$rows = pg_copy_to($db, "(" . "select siteid,name,flg from sites where flg=1 and key='$key' order by 1" . ")", chr(9));
 
 }
@@ -57,6 +58,7 @@ function get__sites()	{
 function get__sitestat()	{
 
 	global $db, $rows, $key;
+	usleep(50000);	# 50 ms
 	$rows = pg_copy_to($db, "(" . "
 
 with 
