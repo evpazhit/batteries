@@ -15,7 +15,6 @@ function main()	{
 
 			var wl = window.location;
 			var pn = wl.pathname.replace(/index.html/, '');
-			console.log(pn);
 			var href = `${wl.protocol}//${wl.hostname}${pn}b.html?k=${l.trim()}`;
 
 			link.append('a').attr('href', href).text(href);

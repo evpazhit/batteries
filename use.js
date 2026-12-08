@@ -31,6 +31,9 @@ function use()	{
 		Object.keys(devlist).filter(d => (filt) ? devlist[d].slots === filt : true).filter( d => (typeof usage[d] === 'undefined') ).forEach(k => {
 
 			var d = devlist[k];
+			if(! devlist[k].flg)
+				return;
+
 			sel.append('option').attr('value',k).text(`${d.name} (${d.slots})`);
 
 		});

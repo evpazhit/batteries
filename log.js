@@ -42,10 +42,10 @@ function log()	{
 
 		var tr = tab.append('tr').classed('flg'+l.flg, true);
 		tr.append('td').text(l.date.toLocaleString("ru-ru", {dateStyle: "short", timeStyle: "short" }));
-		tr.append('td').text(l.acc);
+		tr.append('td').classed('gray', true).text(l.acc);
 		tr.append('td').text(l.cap ? l.cap : '-');
 		tr.append('td').text(ev[l.flg]);
-		tr.append('td').text( l.dev ? devlist[l.dev].name : '-');
+		tr.append('td').classed('gray', l.dev ? ! devlist[l.dev].flg : false).text( l.dev ? devlist[l.dev].name : '-');
 		acclist[l.acc] ??= {};
 		acclist[l.acc].cap ??= l.cap;
 		acclist[l.acc].flg ??= l.flg;

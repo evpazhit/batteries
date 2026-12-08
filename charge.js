@@ -124,7 +124,7 @@ function charge()	{
 
 	var ej=d3.select("#ejected");
 	ej.selectAll('*').remove();
-	ejected.forEach(a => ej.append("span").classed('flg3 idlist', true).text(a));
+	ejected.forEach(a => ej.append("span").classed('flg3 idlist', true).style("cursor", "pointer").text(a));
 	ej.on('click', e => set_accid(e.target.textContent));
 
 	var free = d3.select("#freeids");
