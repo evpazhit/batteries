@@ -303,7 +303,6 @@ function use__acc()	{
 			array($siteid, $devid, $acc));
 		pg_query_params($db, 'delete from storage where siteid=$1 and accid=$2',
 			array($siteid, $acc));
-
 	}
 	pg_query($db, "commit");
 
@@ -311,19 +310,12 @@ function use__acc()	{
 
 function get__hash()	{
 
-	global $db, $rows;
+	global $db, $rows, $SECRETKEY;
+	$name = $_GET['name'];
+	$pass = $_GET['pass'];
 
-	foreach(hash_hmac_algos() as $alg)	{
-
-		array_push($rows, $alg . ": " . 
-			substr(
-				str_replace(
-					array("l","1","0","O"), "", base_convert(hash_hmac($alg, "data", "key",false), 16, 36)
-				)
-				, 0, 10) 
-				. "\t");
-
-	}
+	usleep(50000);	# 50 ms
+	$rows[] = substr(str_replace(array("l","1","0","O"), "", base_convert(hash_hmac('sha256', $name.'+'.$pass, $SECRETKEY, false), 16, 36)), 0, 10);
 
 }
 
