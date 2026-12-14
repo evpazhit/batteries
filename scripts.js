@@ -260,6 +260,7 @@ function load_data()	{
 	.then( () => {
 
 		charge();
+		refresh();
 		boxes();
 		devices();
 		use();

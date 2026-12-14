@@ -19,6 +19,7 @@
 	<script src="devices.js"></script>
 	<script src="log.js"></script>
 	<script src="scripts.js"></script>
+	<script src="refresh.js"></script>
 	<script src="use.js"></script>
 </head>
 <body onload="main()">
@@ -28,6 +29,8 @@
 	<fieldset id="tabs">
 		<label><input type="radio" name="tabs" value="charge" checked />Charge</label>
 		<label><input type="radio" name="tabs" value="use" />Use</label>
+		<label><input type="radio" name="tabs" value="refresh" />Refresh</label>
+		|
 		<label><input type="radio" name="tabs" value="boxes" />Boxes</label>
 		<label><input type="radio" name="tabs" value="devices" />Devices</label>
 		<label><input type="radio" name="tabs" value="log" />Log</label>
@@ -68,6 +71,23 @@
 			<thead>
 			</thead>
 			<tbody>
+			</tbody>
+		</table>
+	</div>
+
+	<div id="refresh" class="hidden">
+		<h2>Refresh</h2>
+		<p>Selected: <span>0</span> batteries <button>Refresh them</button></p>
+		<table>
+			<thead><tr>
+					<th>AccId</th>
+					<th>Box</th>
+					<th>Slot</th>
+					<th>Age</th>
+					<th>Cap</th>
+					<th>Select</th>
+			</tr></thead>
+			<tbody id="refreshtab">
 			</tbody>
 		</table>
 	</div>
